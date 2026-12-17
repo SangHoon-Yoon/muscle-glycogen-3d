@@ -1,0 +1,40 @@
+# Notes for Claude
+
+This repository is an interactive 3D teaching and research model of subcellular glycogen in human skeletal muscle. It is published with GitHub Pages from the root of `main`. Two exercise physiologists edit it.
+
+## How it is built
+
+- Everything is in `index.html`: HTML, CSS and one script. There is no build step and no package manager.
+- three.js r128 and its OrbitControls load from public content delivery networks. Keep that version unless a change needs a newer one.
+- Scene units are micrometres. The fibre axis is x, outward towards the sarcolemma is y, and the cut face looks along +z.
+- The random number generator is seeded, so the model looks the same on every load. Changing the order of `rnd()` calls moves particles and organelles.
+- Key data in the script:
+  - `REF`: the papers. Each has a short key, a DOI and a full citation.
+  - `PARTS`: every structure and glycogen pool, its colour and the text shown when it is clicked. `{key}` in text becomes a citation in parentheses, `[key]` an inline citation.
+  - `DATA`: glycogen content by study, time point and fibre type, in the order intermyofibrillar, intramyofibrillar, subsarcolemmal. `d` holds measured particle diameters, `ns` marks changes that were not statistically significant.
+  - `TYPE`: mitochondrial volume and Z-disc width for type 1 and type 2 fibres.
+- The number of glycogen particles drawn is the measured glycogen volume divided by the mean particle volume, so content and particle size must both come from data.
+
+## Scientific rules
+
+- Every number and claim shown on the page must cite a paper in `REF`. Add new papers to `REF` with their DOI.
+- Say when a value was read from a figure rather than a table or text.
+- Keep the panel "What is measured and what is drawn" true. If something is drawn by eye or simplified, it must say so there.
+- Human data are the default. Say so plainly when a finding comes from animals.
+- Do not commit paper PDFs. The repository is public, so posting them could breach copyright. Link by DOI instead.
+
+## Writing style
+
+- Plain, full sentences for students. Avoid abbreviations in on-page text (write "sarcoplasmic reticulum", not "SR").
+- Keep README.md's source list in step with `REF`.
+
+## Checking a change
+
+- Open `index.html` in a browser, or serve the folder (`python3 -m http.server`) and open it.
+- Check both fibre types, every study and time point in "Glycogen content", and each view button.
+- For a headless check, save a screenshot with Chrome (`--headless=new --use-angle=swiftshader --enable-unsafe-swiftshader --screenshot`) and look at it.
+
+## Working together
+
+- Changes go on a branch and through a pull request. The other author reviews the science before merging.
+- In the pull request, list what changed on the page and which paper supports each new number.

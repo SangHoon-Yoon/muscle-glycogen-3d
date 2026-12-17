@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muscle glycogen locations</title>
+<meta name="claude:search" content="Interactive 3D model of the three subcellular glycogen pools in human type 1 and type 2 skeletal muscle fibres: subsarcolemmal, intermyofibrillar and intramyofibrillar. Rotate and zoom a cut block with myofibrils, mitochondria, sarcoplasmic reticulum and T-tubules, glycogen particles drawn to scale. Switch fibre type and compare resistance exercise, ski racing and cycling after different diets, with cited sources.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3e6df,#201319);--panel:light-dark(#fffbf8,#2f1d25);--ink:light-dark(#2c151d,#fbeee9);--soft:light-dark(#6d4a53,#d6b4b1);--line:light-dark(#e2c9bf,#543743);--accent:light-dark(#2c151d,#fbeee9);--on:light-dark(#fff,#2c151d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 350px;overflow:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1{font-size:32px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
+[hidden]{display:none!important}
+@media(max-width:860px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,58%) minmax(0,1fr)}h1{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#stage{position:relative;overflow:hidden}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#head{position:absolute;left:20px;top:18px;pointer-events:none;z-index:3}
+#head p{margin:6px 0 0;color:var(--soft);font-size:14px}
+#head.in{background:var(--panel);border-radius:8px;padding:8px 14px;left:14px;top:12px}#head.in p{display:none}#head.in h1{font-size:20px}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#labels button{position:absolute;left:0;top:0;pointer-events:auto;border:0;background:var(--panel);color:var(--ink);border-radius:6px;padding:3px 9px;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 1px 5px #0003;border-bottom:3px solid var(--c)}
+#labels svg{position:absolute;inset:0;width:100%;height:100%}#labels line{stroke:var(--ink);stroke-width:1.2;opacity:.75}#labels circle{fill:var(--ink);stroke:var(--panel)}
+#views{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;padding:12px 20px;overflow-x:auto;z-index:3}
+#views button{flex:1 0 auto;min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;font-weight:600;font-size:14px}
+#views [aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+#zoom{position:absolute;right:20px;top:18px;display:grid;gap:6px;z-index:3}
+#zoom button{width:44px;height:44px;border:1px solid var(--line);background:var(--panel);border-radius:8px;font-size:22px;line-height:1}
+#bar{position:absolute;right:20px;bottom:74px;z-index:3;font-size:13px;font-weight:600;text-align:center;background:var(--panel);border-radius:6px;padding:3px 8px 7px}
+#bar i{display:block;height:4px;background:var(--ink);margin:2px auto 0}
+#wait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--soft)}
+@media(max-width:860px){#head{left:16px;top:12px}#head p{display:none}#views{padding:8px 16px}#zoom{right:16px;top:12px}#bar{bottom:66px;right:16px}}
+</style>
+<main id="stage">
+ <div id="wait">Placing glycogen particles…</div>
+ <div id="labels"></div>
+ <div id="head"><h1>Muscle glycogen locations</h1><p>A block cut from the edge of a human muscle fibre, glycogen drawn to scale.<br>Drag to rotate, scroll or pinch to zoom, right-drag to pan. Click to identify.</p></div>
+ <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+ <div id="bar"><span></span><i></i></div>
+ <nav id="views" aria-label="Views"></nav>
+</main>
+<style>
+aside{background:var(--panel);padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:18px}aside>*{flex:none}
+h2{font-size:20px;line-height:1.2;margin:0 0 6px}h3{font-size:15px;margin:0 0 4px}
+aside p{margin:0;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 44px;align-items:center;border-radius:8px}.row.sel{background:var(--bg)}
+.row>button{display:flex;align-items:center;gap:10px;min-height:44px;border:0;background:none;text-align:left;font-weight:600;padding:4px 8px}
+.row i{width:16px;height:16px;border-radius:50%;background:var(--c);flex:none}.row.st i{border-radius:4px}
+.row label{display:grid;place-items:center;height:44px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);margin:0}
+#st{display:grid;grid-template-columns:1fr 1fr;gap:0 6px}#st .row{grid-template-columns:1fr 30px}#st .row>button{font-size:14px;font-weight:500;padding:4px;gap:7px;line-height:1.2}
+.top{display:flex;justify-content:space-between;font-weight:600;font-size:15px}input[type=range]{width:100%;height:44px;accent-color:var(--accent);margin:0}
+#info{min-height:262px}
+select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px}
+#time{display:flex;gap:6px;margin:8px 0 12px}#time button{flex:1 1 auto;min-height:44px;border:1px solid var(--line);border-radius:8px;background:none;font-size:13.5px;font-weight:600;padding:2px 5px;line-height:1.15}#time [aria-pressed=true]{background:var(--accent);color:var(--on)}
+.b{margin-bottom:11px;font-size:14px}.b h4{margin:0 0 2px;font-size:14px;display:flex;justify-content:space-between}.b h4 span{font-weight:400;color:var(--soft);font-size:13px}.b div{display:grid;grid-template-columns:46px 1fr 44px;gap:8px;align-items:center;line-height:1.35}.b div span{font-size:13px}.b b{font-variant-numeric:tabular-nums;text-align:right}.b u{height:9px;background:var(--bg);border-radius:3px;overflow:hidden}.b u i{display:block;height:100%;background:var(--c)}.b .dim{color:var(--soft)}.b .dim b{font-weight:400}.b .dim i{opacity:.42}
+#ty{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}#ty button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:none;font-weight:600}#ty [aria-pressed=true]{background:var(--accent);color:var(--on)}
+#refs{padding-left:1.5em}#refs li{margin-bottom:8px;overflow-wrap:anywhere}
+.note{font-size:13.5px!important;color:var(--soft)}.note+.note{margin-top:8px}ul.note{margin:0;padding-left:1.1em}
+</style>
+<aside>
+ <section><h3>Fibre type</h3><div id="ty" role="group" aria-label="Fibre type"><button>Type 1</button><button>Type 2</button></div><p class="note" id="tyn"></p></section>
+ <section><h3>Glycogen pools</h3><div id="po"></div></section>
+ <section id="info" aria-live="polite"><h2></h2><p></p></section>
+ <section><h3><label for="who">Glycogen content</label></h3><select id="who"></select><div id="time" role="group" aria-label="Time point"></div><div id="bars"></div><p class="note" id="unit"></p><p class="note" id="src"></p></section>
+ <section><label class="top" for="fade"><span>Structure opacity</span><output id="fadev"></output></label><input type="range" id="fade" min="0" max="100" step="5" value="100"><p class="note">Lower this to see the three pools as clouds in 3D.</p></section>
+ <section><h3>Structures</h3><div id="st"></div><label class="top" for="lab" style="padding:10px 5px 0 4px">Labels<input type="checkbox" id="lab" checked></label></section>
+ <section><h3>What is measured and what is drawn</h3>
+  <p class="note" data-c>Measured: the amount of glycogen in each pool, and particle diameter and its spread. For the weightlifters, diameter was measured before and after exercise in every pool {hokken}. Elsewhere the model uses resting averages of 28 nm in type 1 and 30 nm in type 2 fibres {ort15}, with a spread of about 16% {jensen22}, and shows exercise by removing particles. Values read from plots are approximate.</p>
+  <p class="note">Drawn by eye: the position of each particle, how strongly each pool gathers near the Z-disc, and the organelles beneath the sarcolemma, which are the same for both fibre types. Myofibrils are tidier and spaced a little wider than in life. Nuclei, capillaries and titin are left out.</p></section>
+ <section><h3>References</h3><ol class="note" id="refs"></ol></section>
+</aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),T=window.THREE,PI=Math.PI;
+// Scene unit = 1 µm. Fibre axis = x, outward = y, cut face faces +z.
+const REF={
+ hokken:['Hokken et al., 2021','10.1111/apha.13561','Hokken R, Laugesen S, Aagaard P, Suetta C, Frandsen U, Ørtenblad N, Nielsen J. (2021). Subcellular localization- and fibre type-dependent utilization of muscle glycogen during heavy resistance exercise in elite power and Olympic weightlifters. Acta Physiologica, 231(2), e13561.'],
+ jensen20:['Jensen et al., 2020','10.1113/JP280247','Jensen R, Ørtenblad N, Stausholm MH, Skjaerbaek MC, Larsen DN, Hansen M, Holmberg HC, Plomgaard P, Nielsen J. (2020). Heterogeneity in subcellular muscle glycogen utilisation during exercise impacts endurance capacity in men. The Journal of Physiology, 598(19), 4271–4292.'],
+ jensen22:['Jensen et al., 2022','10.3791/63347','Jensen R, Ørtenblad N, di Benedetto C, Qvortrup K, Nielsen J. (2022). Quantification of subcellular glycogen distribution in skeletal muscle fibers using transmission electron microscopy. Journal of Visualized Experiments, (180), e63347.'],
+ nielsen11:['Nielsen et al., 2011','10.1113/jphysiol.2010.204487','Nielsen J, Holmberg HC, Schrøder HD, Saltin B, Ørtenblad N. (2011). Human skeletal muscle glycogen utilization in exhaustive exercise: role of subcellular localization and fibre type. The Journal of Physiology, 589(11), 2871–2885.'],
+ nielsen22:['Nielsen et al., 2022','10.1085/jgp.202113071','Nielsen J, Dubillot P, Stausholm MH, Ørtenblad N. (2022). Specific ATPases drive compartmentalized glycogen utilization in rat skeletal muscle. The Journal of General Physiology, 154(9), e202113071.'],
+ ort13:['Ørtenblad et al., 2013','10.1113/jphysiol.2013.251629','Ørtenblad N, Westerblad H, Nielsen J. (2013). Muscle glycogen stores and fatigue. The Journal of Physiology, 591(18), 4405–4413.'],
+ ort15:['Ørtenblad and Nielsen, 2015','10.1111/sms.12599','Ørtenblad N, Nielsen J. (2015). Muscle glycogen and cell function: location, location, location. Scandinavian Journal of Medicine & Science in Sports, 25(Supplement 4), 34–40.']};
+const cite=t=>t.replace(/\[(\w+)\]/g,(_,x)=>`<a href="https://doi.org/${REF[x][1]}">${REF[x][0]}</a>`).replace(/\{([\w ]+)\}/g,(_,k)=>'('+k.split(' ').map(x=>`<a href="https://doi.org/${REF[x][1]}">${REF[x][0]}</a>`).join('; ')+')');
+const PARTS={
+ ss:{n:'Subsarcolemmal',c:'#1f6fe5',pool:1,d:'Between the sarcolemma and the outermost myofibril, often packed around mitochondria {ort15}. It holds about 7–15% of the total at rest {nielsen11 jensen20 hokken}, and looks like the largest pool here only because this block is cut from the edge of the fibre. Heavy resistance exercise lowered it by 47% in type 2 fibres, with no significant change in type 1 {hokken}.'},
+ imf:{n:'Intermyofibrillar',c:'#12994a',pool:1,d:'Between the myofibrils, mainly level with the I-band and close to mitochondria and the sarcoplasmic reticulum {ort13}. It is the largest pool in both fibre types, about 80% of the total at rest {nielsen11 hokken}. Heavy resistance exercise lowered it by 33% in type 1 and 48% in type 2 fibres {hokken}. In rat soleus, the calcium pumps appeared to draw only on this pool {nielsen22}.'},
+ intra:{n:'Intramyofibrillar',c:'#ee6a12',pool:1,d:'Inside the myofibrils, in rows between the filaments and mainly in the I-band {ort13}. After a 1 hour ski race it was the most depleted pool in both fibre types {nielsen11}. Heavy resistance exercise lowered it by 54% in type 2 fibres, leaving about half of them with very low levels, with no significant change in type 1 {hokken}. After 60 minutes of cycling, its content in type 1 fibres was the only pool that independently predicted time to exhaustion {jensen20}.'},
+ mem:{n:'Sarcolemma',c:'#e5ad93',d:'The surface membrane of the fibre, drawn as two layers and folded back to show the glycogen beneath it. It is drawn several times thicker than in life.'},
+ mito:{n:'Mitochondria',c:'#a8718a',d:'Found beneath the sarcolemma and between the myofibrils, with glycogen often packed against them {ort15}. Between the myofibrils they filled about 11% of the space in type 1 and 5% in type 2 fibres of elite skiers {nielsen11}. The model keeps that 2.2 to 1 ratio, but at about a third of the measured amount, because its myofibrils are too regular to fit more.'},
+ sr:{n:'Sarcoplasmic reticulum',c:'#8fb4d0',d:'The calcium store wrapped around each myofibril. Glycogen particles and the enzymes that break them down sit next to its membrane, so they can supply its calcium pumps locally {nielsen22}. It is drawn the same in both fibre types.'},
+ tt:{n:'T-tubules',c:'#dcb62f',d:'Inward extensions of the sarcolemma at the junction of the A-band and I-band. With the sarcoplasmic reticulum they form the triad, a gap about 12 nm wide where diffusion is restricted {ort13}. In rat soleus, sodium–potassium pumps were linked to intramyofibrillar glycogen {nielsen22}.'},
+ fib:{n:'Myofibrils',c:'#c3a3a8',d:'Bundles of thick and thin filaments, about 1 µm across. The front ones are cut open to show the glycogen between the filaments. The Z-disc is wider in type 1 (91 nm) than in type 2 fibres (77 nm), which is one way the two are told apart {jensen20}.'},
+ lip:{n:'Lipid droplets',c:'#f1dd8d',d:'Stores of fat, seen next to mitochondria in the same micrographs {jensen20}.'}};
+// content ×10⁻³ as [intermyofibrillar, intramyofibrillar, subsarcolemmal]; d = measured particle diameter as [mean, SD] nm; ns = pools with no significant change
+const CYC='Thigh muscle, 11 men cycling at 75% of maximal oxygen uptake. Medians read from Figures 5 (type 1) and 6 (type 2) of [jensen20].';
+const DATA=[
+ {n:'Weightlifters, resistance session',s:'Thigh muscle, 10 elite male lifters, about 1.5 hours of squats, deadlifts and split squats. Resting medians read from Figure 2, changes as reported in the text, particle diameters from Figure 3 of [hokken]. Particles shrink here while their number barely changes, except beneath the sarcolemma of type 1 fibres, where it tended to rise. In the most depleted fibres, small particles also clustered into crystal-like structures, which are not drawn.',
+  t:[{n:'Before',v:[[25,4.67,46.5],[26,4.17,45.7]],d:[[[25.7,4.2],[26.8,4.3],[25.7,4.3]],[[26.9,4.1],[27.5,4.3],[26.3,4.3]]]},
+     {n:'After',v:[[16.75,3.736,42.78],[13.52,1.918,24.22]],ns:[[0,1,1],[0,0,0]],d:[[[23.1,4.2],[23.8,4.2],[22.8,4.5]],[[21.2,4.2],[22.2,4.7],[21,4.4]]]}]},
+ {n:'Elite skiers, about 1 hour race',s:'Arm muscle, 10 elite male cross-country skiers. Geometric means read from Figure 2 of [nielsen11].',
+  t:[{n:'Before',v:[[30.5,6.8,74],[33.5,3.8,58]]},{n:'After',v:[[7.7,.7,12.6],[10.4,.65,21.5]]}]},
+ {n:'Cyclists, high-carbohydrate diet',s:CYC+' The 120 minute values come from 9 of the 11 men.',
+  t:[{n:'Rest',v:[[26.9,2.5,103],[26.5,1.97,66]]},{n:'60 min',v:[[16.9,2.1,32],[17.1,1.86,35]],ns:[[0,1,0],[0,1,0]]},{n:'120 min',v:[[8.4,1.05,22],[22.4,1.66,32]],ns:[[0,0,0],[0,1,0]]},{n:'Exhaustion 150 min',v:[[3.7,.47,13],[16.3,1.05,17.5]]}]},
+ {n:'Cyclists, mixed diet',s:CYC,t:[{n:'Rest',v:[[20.6,2.5,45],[22,2.37,45]]},{n:'60 min',v:[[9.2,.89,22.5],[18.6,1.69,29]]},{n:'Exhaustion 112 min',v:[[4.4,.48,9],[18.2,1.74,21.5]]}]},
+ {n:'Cyclists, low-carbohydrate diet',s:CYC,t:[{n:'Rest',v:[[16.2,1.15,37],[18,1.36,32.5]]},{n:'Exhaustion 69 min',v:[[3.7,.22,8.5],[10,.91,16]],ns:[[0,0,0],[0,1,0]]}]}];
+const REST=[28,30],CV=.157; // mean resting diameter by fibre type, and spread, where a study gives no sizes
+const dia=(t,ty,i)=>t.d?t.d[ty][i]:[REST[ty],REST[ty]*CV];
+const KEY=['imf','intra','ss'],MAX=[0,1,2].map(i=>Math.max(...DATA.flatMap(d=>d.t.flatMap(t=>t.v.map(v=>v[i])))));
+const S={view:0,sel:'imf',on:Object.fromEntries(Object.keys(PARTS).map(k=>[k,true])),lab:true,who:0,t:0,fade:100,ty:0};
+const start=saved=>{
+ if(saved&&saved.on)Object.assign(S,saved);
+ let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){$('#wait').textContent='This browser could not start 3D graphics. Try turning on hardware acceleration, or open the page in another browser.';return}
+ const stage=$('#stage'),cv=R.domElement;R.setPixelRatio(Math.min(devicePixelRatio,2));R.localClippingEnabled=true;
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.01,100);scene.add(cam);
+ scene.add(new T.HemisphereLight(0xffffff,0xb59a92,.74));const key=new T.DirectionalLight(0xffffff,.55);key.position.set(-3,5,4);cam.add(key);
+ const ctl=new T.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.12;ctl.minDistance=.25;ctl.maxDistance=40;ctl.zoomSpeed=.9;
+ let seed=20261217;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,V=(x,y,z)=>new T.Vector3(x,y,z),range=(a,b)=>Array.from({length:b-a},(_,i)=>a+i),gauss=()=>Math.sqrt(-2*Math.log(rnd()+1e-9))*Math.cos(2*PI*rnd());
+ // ---- geometry constants
+ const HX=2.2,ZD=[-1.1,1.1],AI=.3,GAP=1.08,RF=.46,ROW=GAP*Math.sqrt(3)/2,ZB=-2.5*GAP,RSR=.5,RT=.54,BOT=-3*ROW-.5,YSS=.3;
+ const near=x=>Math.min(...ZD.map(z=>Math.abs(x-z)));
+ const clip=[new T.Plane(V(0,0,-1),0),new T.Plane(V(0,0,1),-ZB),new T.Plane(V(-1,0,0),HX),new T.Plane(V(1,0,0),HX)];
+ const WZ=-ZB,LX=2*HX;
+ const zset=[],zw=w=>{for(const{me,items,base}of zset){items.forEach((i,n)=>{const v=i.s?i.s.clone():one.clone();v.x*=w/base;me.setMatrixAt(n,X.compose(i.p,i.q||Q,v))});me.instanceMatrix.needsUpdate=true}};
+ const groups={},mats=[];for(const k in PARTS){groups[k]=new T.Group();scene.add(groups[k])}
+ const M=(p,c,o={})=>{const m=new T.MeshPhongMaterial({color:c,shininess:24,specular:0x222222,side:T.DoubleSide,clippingPlanes:clip,...o});m.userData.part=p;mats.push(m);return m};
+ const add=(p,g,m)=>{const me=new T.Mesh(g,m);me.userData.part=p;groups[p].add(me);return me};
+ const X=new T.Matrix4(),Q=new T.Quaternion(),one=V(1,1,1);
+ const inst=(p,g,m,items)=>{const me=new T.InstancedMesh(g,m,items.length);me.frustumCulled=false;me.userData.part=p;items.forEach((i,n)=>me.setMatrixAt(n,X.compose(i.p,i.q||Q,i.s||one)));groups[p].add(me);return me};
+ const cyl=(r,l,s=40,open=true)=>new T.CylinderGeometry(r,r,l,s,1,open).rotateZ(-PI/2),tor=(r,t,a=10,b=48)=>new T.TorusGeometry(r,t,a,b).rotateY(PI/2);
+ const merge=gs=>{const p=[],n=[];for(let g of gs){if(g.index)g=g.toNonIndexed();for(const v of g.attributes.position.array)p.push(v);for(const v of g.attributes.normal.array)n.push(v)}const o=new T.BufferGeometry();o.setAttribute('position',new T.Float32BufferAttribute(p,3));o.setAttribute('normal',new T.Float32BufferAttribute(n,3));return o};
+ const mem=(x,z)=>1.36+.07*Math.sin(x*2.1+.6)+.05*Math.sin(z*2.9+x*.8)+.025*Math.sin(x*7.3+z*2);
+ // ---- myofibrils: hexagonal pack; front even rows and back odd rows are cut through the middle
+ const fib=[];for(let r=0;r<4;r++)for(let k=0;k<3;k++)fib.push({y:-r*ROW,z:-(k+(r%2?.5:0))*GAP,cut:r%2?k==2?-1:0:k==0?1:0});
+ const ghosts=[...fib];for(let r=-1;r<5;r++)for(let k=-1;k<4;k++){const y=-r*ROW,z=-(k+(Math.abs(r)%2?.5:0))*GAP;if(!ghosts.some(f=>Math.hypot(f.y-y,f.z-z)<.1))ghosts.push({y,z,ghost:1})}
+ {const A=[],I=[],H=[],Z=[],E=[];for(const f of fib){const p=x=>({p:V(x,f.y,f.z)});for(const m of[-2.2,0,2.2]){A.push(p(m));H.push(p(m))}for(const z of ZD){I.push(p(z));Z.push(p(z))}for(const e of[-HX+.001,HX-.001])E.push({...p(e)})}
+  inst('fib',cyl(RF,1.6),M('fib','#b08c95'),A);inst('fib',cyl(RF,.6),M('fib','#e2d0cd'),I);inst('fib',cyl(RF+.002,.25),M('fib','#c3a3a8'),H);zset.push({me:inst('fib',cyl(RF+.004,.09),M('fib','#6f4a58'),Z),items:Z,base:.09});
+  const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#c8abb0';g.fillRect(0,0,512,512);const u=22;for(let i=-18;i<19;i++)for(let j=-18;j<19;j++){const x=256+u*(i+j/2),y=256+u*.866*j;g.fillStyle='#7f4c5e';g.beginPath();g.arc(x,y,4.5,0,7);g.fill();g.fillStyle='#9c8087';for(const s of[-1,1]){g.beginPath();g.arc(x,y+s*u*.577,2.2,0,7);g.fill()}}
+  const cm=M('fib','#ffffff',{map:new T.CanvasTexture(c)});inst('fib',new T.CircleGeometry(RF,48).rotateY(PI/2),cm,E)}
+ const cuts=fib.filter(f=>f.cut),SL=.14;
+ {const back=[],bA=[],bZ=[],tk=[],tn=[],zp=[];const a0=.04;
+  for(const f of cuts){const zf=f.cut>0?0:ZB,d=-f.cut,h=Math.sqrt(RF*RF-SL*SL);
+   back.push({p:V(0,f.y,zf+d*SL),s:V(2*HX,2*h,1)});for(const m of[0])bA.push({p:V(m,f.y,zf+d*(SL-.002)),s:V(1.6,2*h,1)});for(const s of[-1,1])bA.push({p:V(s*(HX-.4),f.y,zf+d*(SL-.002)),s:V(.8,2*h,1)});
+   for(const z of ZD)zp.push({p:V(z,f.y,zf+d*SL/2),s:V(.09,2*h,SL)});
+   for(let j=0;j<4;j++)for(let i=-13;i<14;i++){const y=a0*(i+(j%2)/2),z=.034+j*a0*.866;if(Math.hypot(y,z)>RF-.01||z>SL)continue;const P=(x,s,yy=0,zz=0)=>({p:V(x,f.y+y+yy,zf+d*(z+zz)),s:V(s,1,1)});
+    tk.push(P(0,1.6),P(-HX+.4,.8),P(HX-.4,.8));for(const q of[[.02,.0115],[.02,-.0115]]){if(z+q[1]<0)continue;for(const zz of ZD)for(const s of[-1,1])tn.push(P(zz+s*.5,1,q[0],q[1]))}}}
+  const pl=new T.PlaneGeometry(1,1);inst('fib',pl,M('fib','#d9c5c3'),back);inst('fib',pl,M('fib','#bb9aa1'),bA);
+  zset.push({me:inst('fib',new T.BoxGeometry(1,1,1),M('fib','#7d5665'),zp),items:zp,base:.09});
+  inst('fib',cyl(.0075,1,6),M('fib','#8e5a6d'),tk);inst('fib',cyl(.004,1,5),M('fib','#c9a9a6'),tn)}
+ // ---- sarcoplasmic reticulum and T-tubules
+ const N=12,swing=(i,u)=>(i%2?1:-1)*(PI/N)*.84*Math.sin(u),thA=(i,x)=>2*PI*(i+.5)/N+swing(i,(x/1.36+.5)*PI*3),thI=(i,x)=>2*PI*(i+.5)/N+swing(i,(x/.4+.5)*PI);
+ {const tube=(fn,len,r)=>merge(range(0,N).map(i=>new T.TubeGeometry(new T.CatmullRomCurve3(range(0,17).map(k=>{const x=(k/16-.5)*len,t=fn(i,x);return V(x,Math.sin(t)*RSR,Math.cos(t)*RSR)})),22,r,7)));
+  const gA=tube(thA,1.36,.022),gI=tube(thI,.4,.014),a=[],b=[],c=[],t=[];
+  for(const f of fib){const at=x=>({p:V(x,f.y,f.z)});for(const m of[-2.2,0,2.2])a.push(at(m));for(const z of ZD){b.push(at(z));for(const s of[-1,1]){t.push(at(z+s*AI));for(const e of[-.084,.084])c.push(at(z+s*AI+e))}}}
+  const m=M('sr',PARTS.sr.c),m2=M('sr','#a5c4da');inst('sr',gA,m2,a);inst('sr',gI,m2,b);inst('sr',tor(RSR,.041),m,c);inst('tt',tor(RT-.01,.03),M('tt',PARTS.tt.c),t)}
+ const down=[];for(const[x,k]of[[-1.4,1],[-.8,2],[.8,1],[1.4,2],[-.8,0],[1.4,0]])down.push({x,z:-k*GAP-.16});
+ for(const d of down){const top=mem(d.x,d.z)-.01,y0=RT-.03;add('tt',new T.TubeGeometry(new T.CatmullRomCurve3([V(d.x,y0,d.z),V(d.x+.02,(y0+top)/2,d.z+.03),V(d.x,top,d.z)]),20,.032,10),mats.find(m=>m.userData.part==='tt'))}
+ // ---- mitochondria and lipid droplets (ellipsoids), with cristae drawn on every cut face
+ const cris=range(0,3).map(q=>{const c=document.createElement('canvas');c.width=512;c.height=320;const g=c.getContext('2d');g.fillStyle='#70435a';g.fillRect(0,0,512,320);g.beginPath();g.ellipse(256,160,246,150,0,0,7);g.fillStyle='#e3c4cf';g.fill();g.beginPath();g.ellipse(256,160,236,140,0,0,7);g.fillStyle='#8c566f';g.fill();g.beginPath();g.ellipse(256,160,229,134,0,0,7);g.fillStyle='#c79aae';g.fill();g.clip();g.strokeStyle='#83506a';g.lineWidth=6;for(let x=30;x<500;x+=17+rnd()*7){const up=rnd()<.5,l=(.45+.5*rnd())*260,w=rnd()*9;g.beginPath();for(let y=0;y<=l;y+=8){const yy=up?20+y:300-y;g.lineTo(x+w*Math.sin(y/26+q)+10*Math.sin(y/90),yy)}g.stroke()}return c});
+ const tex=cris.map(c=>new T.CanvasTexture(c)),mm=M('mito',PARTS.mito.c),mcap=tex.map(t=>M('mito','#ffffff',{map:t})),ml=M('lip',PARTS.lip.c,{shininess:70}),mlc=M('lip','#f7ebb8');
+ const ell=[];const put=(p,x,y,z,a,b,c,q=0)=>{ell.push({p,x,y,z,a,b,c,q,cs:Math.cos(q),sn:Math.sin(q)})};
+ const inE=(e,x,y,z,pad)=>{const dx=x-e.x,dy=y-e.y,dz=z-e.z,u=(dx*e.cs+dy*e.sn)/(e.a+pad),v=(-dx*e.sn+dy*e.cs)/(e.b+pad),w=dz/(e.c+pad);return u*u+v*v+w*w<1};
+ const fits=(x,y,z,a,b,c)=>{for(let i=0;i<60;i++){const t=Math.acos(1-2*(i+.5)/60),p=i*2.39996,px=x+a*Math.sin(t)*Math.cos(p),py=y+b*Math.cos(t),pz=z+c*Math.sin(t)*Math.sin(p);if(py>mem(px,pz)-.06)return false;for(const f of fib)if(f.y===0&&Math.hypot(py-f.y,pz-f.z)<RT+.04)return false;for(const d of down)if(Math.hypot(px-d.x,pz-d.z)<.05)return false;for(const e of ell)if(inE(e,px,py,pz,.035))return false}for(const e of ell)if(inE({x,y,z,a,b,c,cs:1,sn:0},e.x,e.y,e.z,.1))return false;for(const d of down)if(inE({x,y,z,a,b,c,cs:1,sn:0},d.x,y,d.z,.05))return false;return true};
+ // two hand-placed on the cut face, the rest at random
+ for(const[x,y,z,a,b,c]of[[-1.02,.93,-.1,.5,.27,.36],[.22,.97,-.05,.42,.29,.34],[1.78,.95,-.12,.3,.26,.36]])put('mito',x,y,z,a,b,c,0);
+ put('lip',-.36,.9,-.08,.15,.15,.15);
+ for(let n=0,k=0;n<9000&&k<17;n++){const a=mixr(.24,.5),b=mixr(.17,.27),c=mixr(.2,.42),x=mixr(-2.3,2.3),y=mixr(.75,1.15),z=mixr(ZB,-.2);if(fits(x,y,z,a,b,c)){put('mito',x,y,z,a,b,c);k++}}
+ for(let n=0,k=0;n<4000&&k<2;n++){const r=.12,x=mixr(-2,2),y=mixr(.7,1.2),z=mixr(ZB+.2,-.5);if(fits(x,y,z,r,r,r)){put('lip',x,y,z,r,r,r);k++}}
+ function mixr(a,b){return a+(b-a)*rnd()}
+ // between the myofibrils: in the gaps where three myofibrils meet, plus short bridges level with the Z-disc
+ const gaps=[];for(let i=0;i<ghosts.length;i++)for(let j=i+1;j<ghosts.length;j++)for(let k=j+1;k<ghosts.length;k++){const[a,b,c]=[ghosts[i],ghosts[j],ghosts[k]],d=(p,q)=>Math.abs(Math.hypot(p.y-q.y,p.z-q.z)-GAP)<.02;if(d(a,b)&&d(b,c)&&d(a,c)){const y=(a.y+b.y+c.y)/3,z=(a.z+b.z+c.z)/3;if(y<-.2&&y>BOT+.1&&z<.05&&z>ZB-.05)gaps.push({y,z})}}
+ const vMy=LX*WZ*(RF-BOT),nSS=ell.length,TYPE=[{f:.0315,z:.091},{f:.0315*5/11,z:.077}];
+ const E0=ell.slice();
+ {const cand=[];for(const g of gaps){for(const z of ZD)cand.push({k:'e',w:g.z>-.05?0:rnd(),a:['mito',z+mixr(-.02,.02),g.y,g.z,.172,.118,.118]});for(const m of[-2.0,0,2.0])cand.push({k:'e',w:g.z>-.05?.62+rnd()*.1:.25+rnd()*.75,a:['mito',m+mixr(-.04,.04),g.y,g.z,mixr(.5,.66),.094,.094]})}
+  for(const a of gaps)for(const b of gaps)if((a.y<b.y||a.y===b.y&&a.z<b.z)&&Math.abs(Math.hypot(a.y-b.y,a.z-b.z)-GAP/Math.sqrt(3))<.03&&Math.max(a.z,b.z)<-.08&&Math.min(a.z,b.z)>ZB+.08)for(const z of ZD)cand.push({k:'c',w:.15+rnd()*.85,c:{x:z,a,b}});
+  cand.sort((p,q)=>p.w-q.w);
+  // volume inside the block: the part of each organelle beyond a cut face does not count
+  const inside=(c,h,lo,hi)=>{let n=0;for(let i=0;i<40;i++){const u=-1+(i+.5)/20,x=c+u*h;if(x>lo&&x<hi)n+=1-u*u}return n/40/(2/3)};
+  TYPE.forEach((t,q)=>{let v=0;t.ell=E0.slice();t.caps=[];for(const c of cand){if(v>=t.f*vMy)break;if(c.k==='e'){const[,x,y,z,a,b,d]=c.a;v+=4/3*PI*a*b*d*inside(x,a,-HX,HX)*inside(z,d,ZB,0);t.ell.push({p:'mito',x,y,z,a,b,c:d,q:0,cs:1,sn:0})}else{v+=PI*.058**2*(GAP/Math.sqrt(3)-.2);t.caps.push(c.c)}}t.vf=v/vMy})}
+ {const sph=new T.SphereGeometry(1,28,20),qz=V(0,0,1);
+  const draw=(es,cps,ty)=>{const made=[];for(const p of['mito','lip']){const l=es.filter(e=>e.p===p);if(!l.length)continue;made.push(inst(p,sph,p==='mito'?mm:ml,l.map(e=>({p:V(e.x,e.y,e.z),s:V(e.a,e.b,e.c),q:new T.Quaternion().setFromAxisAngle(qz,e.q)}))));
+    l.forEach((e,i)=>{for(const[zp,nudge]of[[0,-.0015],[ZB,.0015]]){const t=(zp-e.z)/e.c;if(Math.abs(t)>=.97)continue;const k=Math.sqrt(1-t*t);const me=add(p,new T.CircleGeometry(1,48),p==='mito'?mcap[i%3]:mlc);me.position.set(e.x,e.y,zp+nudge);me.scale.set(e.a*k,e.b*k,1);me.rotation.z=e.q;made.push(me)}})}
+   for(const c of cps)made.push(add('mito',new T.TubeGeometry(new T.LineCurve3(V(c.x,c.a.y,c.a.z),V(c.x,c.b.y,c.b.z)),1,.058,14),mm));for(const m of made)m.userData.ty=ty};
+  draw(E0,[]);TYPE.forEach((t,q)=>draw(t.ell.slice(nSS),t.caps,q))}
+ // ---- sarcolemma: two layers with a pale core, drawn back on the right
+ const edge=x=>{const t=Math.max(0,Math.min(1,(x+1.55)/1.0)),e=t*t*(3-2*t);return -.0-1.75*e-.06*Math.sin(x*5)*e};
+ {const slab=(o0,o1)=>{const nx=90,nz=50,p=[],ix=[],q=(i,j,o)=>{const x=-HX+2*HX*i/nx,z=ZB+(edge(x)-ZB)*j/nz;return[x,mem(x,z)+o,z]};for(const o of[o0,o1])for(let i=0;i<=nx;i++)for(let j=0;j<=nz;j++)p.push(...q(i,j,o));const n=(nx+1)*(nz+1),id=(i,j,k)=>k*n+i*(nz+1)+j;
+   for(let k=0;k<2;k++)for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const a=id(i,j,k),b=id(i+1,j,k),c=id(i+1,j+1,k),d=id(i,j+1,k);ix.push(a,d,b,b,d,c)}
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();
+   const w=[],wall=(f,n)=>{for(let i=0;i<n;i++){const a=f(i,o0),b=f(i+1,o0),c=f(i+1,o1),d=f(i,o1);w.push(...a,...b,...c,...a,...c,...d)}};wall((i,o)=>q(i,nz,o),nx);wall((i,o)=>q(i,0,o),nx);wall((j,o)=>q(0,j,o),nz);wall((j,o)=>q(nx,j,o),nz);
+   const e=new T.BufferGeometry();e.setAttribute('position',new T.Float32BufferAttribute(w,3));e.computeVertexNormals();return[g,e]};
+  const c2=[new T.Plane(V(0,0,-1),.01),...clip.slice(1)];for(const[a,b,c]of[[0,.018,'#dba388'],[.018,.034,'#f7e2c4'],[.034,.052,PARTS.mem.c]])for(const g of slab(a,b))add('mem',g,M('mem',c,{clippingPlanes:c2}))}
+ // ---- glycogen: number = measured volume / mean particle volume. Each particle keeps a place in the size distribution (z), so a study's mean and spread set its size
+ const pv=(m,sd)=>PI/6*(m**3+3*m*sd*sd)*1e-9,vFib=fib.reduce((a,f)=>a+PI*RF*RF*LX*(f.cut?.5:1),0),area=LX*WZ,SPACE=[vMy,vFib,area];
+ const need=(t,ty,i)=>t.v[ty][i]*1e-3*SPACE[i]/pv(...dia(t,ty,i));
+ const CE=.044,gx=Math.ceil(LX/CE)+3,gy=Math.ceil((1.6-BOT)/CE)+3,gz=Math.ceil(WZ/CE)+3,headA=new Int32Array(gx*gy*gz);
+ const cloud=[null,null],U={uS:{value:1}};
+ const fill=ty=>{if(cloud[ty])return;headA.fill(-1);const t=TYPE[ty],NM=KEY.map((_,i)=>Math.ceil(Math.max(...DATA.flatMap(d=>d.t.map(x=>need(x,ty,i)))))+2),tot=NM[0]+NM[1]+NM[2],m0=REST[ty]/1000,s0=m0*CV;
+  const next=new Int32Array(tot),PX=new Float32Array(tot*3),PZ=new Float32Array(tot),PD=new Float32Array(tot),pools={};let cnt=0;
+  const zdev=()=>{let z;do z=gauss();while(Math.abs(z)>3);return z};
+  const tryPut=(x,y,z,d,dev)=>{const i=Math.floor((x+HX)/CE)+1,j=Math.floor((y-BOT)/CE)+1,k=Math.floor((z-ZB)/CE)+1;if(i<1||j<1||k<1||i>=gx-1||j>=gy-1||k>=gz-1)return false;
+   for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(let c=-1;c<2;c++)for(let n=headA[((i+a)*gy+j+b)*gz+k+c];n>=0;n=next[n]){const dx=x-PX[n*3],dy=y-PX[n*3+1],dz=z-PX[n*3+2],m=(d+PD[n])*.46;if(dx*dx+dy*dy+dz*dz<m*m)return false}
+   const h=(i*gy+j)*gz+k;PX[cnt*3]=x;PX[cnt*3+1]=y;PX[cnt*3+2]=z;PD[cnt]=d;PZ[cnt]=dev;next[cnt]=headA[h];headA[h]=cnt;cnt++;return true};
+  const blocked=(x,y,z,r)=>{for(const e of t.ell)if(Math.abs(x-e.x)<e.a+.02&&inE(e,x,y,z,r))return true;
+   for(const c of t.caps)if(Math.abs(x-c.x)<.08){const dy=c.b.y-c.a.y,dz=c.b.z-c.a.z,q=Math.max(0,Math.min(1,((y-c.a.y)*dy+(z-c.a.z)*dz)/(dy*dy+dz*dz)));if(Math.hypot(x-c.x,y-c.a.y-q*dy,z-c.a.z-q*dz)<.058+r)return true}
+   const dn=near(x);for(const f of fib){const ry=y-f.y,rz=z-f.z,q=Math.hypot(ry,rz);if(q>.62)continue;if(q<RF+r)return true;const w=Math.abs(dn-AI);if(Math.hypot(w,q-RT+.01)<.03+r||Math.hypot(Math.abs(w)-.084,q-RSR)<.041+r)return true;
+    if(Math.abs(q-RSR)<.022+r){const th=Math.atan2(ry,rz),A=dn>AI+.1,loc=A?(x-Math.round(x/2.2)*2.2):x-(x<0?-1.1:1.1);for(let i=0;i<N;i++){let d=th-(A?thA:thI)(i,loc);d=Math.abs(((d%(2*PI))+3*PI)%(2*PI)-PI);if(Math.hypot(d*RSR,q-RSR)<(A?.022:.014)+r)return true}}}
+   return false};
+  // a particle that does not fit is moved, never swapped for a smaller one, so the size distribution stays true
+  {const a=cnt;let n=0,dev=zdev();while(cnt-a<NM[0]&&n++<8e6){const x=mixr(-HX,HX);if(near(x)>AI+.12&&rnd()>.36)continue;const y=mixr(BOT,YSS),z=mixr(ZB+.014,-.006),d=m0+s0*dev;if(!blocked(x,y,z,d/2)&&tryPut(x,y,z,d,dev))dev=zdev()}pools.imf=[a,cnt]}
+  {const a=cnt;let n=0,dev=zdev();while(cnt-a<NM[1]&&n++<9e5){const f=fib[Math.floor(rnd()*fib.length)],r=Math.sqrt(rnd())*(RF-.02),th=rnd()*2*PI,y=f.y+r*Math.sin(th),z=f.z+r*Math.cos(th);if(z>-.004||z<ZB+.004)continue;
+    const zd=ZD[rnd()<.5?0:1],x0=rnd()<.88?zd+(rnd()<.5?-1:1)*(.06+Math.abs(gauss())*.17):mixr(-HX,HX),len=1+Math.floor(rnd()*9),dir=rnd()<.5?-1:1;let x=x0;for(let i=0;i<len&&cnt-a<NM[1];i++){const d=m0+s0*dev;if(Math.abs(x)<HX&&tryPut(x,y,z,d,dev))dev=zdev();x+=dir*(d+.003)}}
+   // shuffle so that losing particles thins every row
+   for(let i=cnt-1;i>a;i--){const j=a+Math.floor(rnd()*(i-a+1));for(let q=0;q<3;q++){const v=PX[i*3+q];PX[i*3+q]=PX[j*3+q];PX[j*3+q]=v}const v=PZ[i];PZ[i]=PZ[j];PZ[j]=v}pools.intra=[a,cnt]}
+  {headA.fill(-1);const a=cnt;let n=0,dev=zdev();while(cnt-a<NM[2]&&n++<8e6){const x=mixr(-HX,HX),z=mixr(ZB+.014,-.006),top=mem(x,z),y=mixr(YSS,top),d=m0+s0*dev;if(y>top-d/2-.004||blocked(x,y,z,d/2))continue;let hit=false;for(const q of down)if(Math.hypot(x-q.x-.01,z-q.z-.015)<.05+d/2){hit=true;break}if(!hit&&tryPut(x,y,z,d,dev))dev=zdev()}pools.ss=[a,cnt]}
+  const out={};for(const k of KEY){const[a,b]=pools[k],g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(PX.slice(a*3,b*3),3));g.setAttribute('z',new T.BufferAttribute(PZ.slice(a,b),1));
+   const m=new T.ShaderMaterial({uniforms:{uS:U.uS,c:{value:new T.Color(PARTS[k].c)},m:{value:m0},sd:{value:s0}},vertexShader:'attribute float z;uniform float uS,m,sd;void main(){vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=max(max(m+sd*z,.008)*uS/-p.z,1.6);}',fragmentShader:'uniform vec3 c;void main(){vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;vec3 n=vec3(q.x,-q.y,sqrt(1.-r));float l=.5+.55*max(dot(n,normalize(vec3(-.45,.65,.65))),0.);gl_FragColor=vec4(c*l+pow(max(dot(n,normalize(vec3(-.3,.45,.85))),0.),24.)*.35,1.);}'});
+   const o=new T.Points(g,m);o.frustumCulled=false;o.userData.part=k;o.userData.ty=ty;groups[k].add(o);out[k]={o,n:b-a,want:NM[KEY.indexOf(k)],now:[0,m0,s0]}}
+  cloud[ty]=out};
+ fill(S.ty);
+ // ---- labels: text, part, position, views that show it
+ const LB=[['Sarcolemma','mem',V(-1.75,mem(-1.75,-.9)+.05,-.9),[0,1],-1,-1],['Subsarcolemmal glycogen','ss',V(.86,.6,-.005),[0,1],1,1],['Intermyofibrillar glycogen','imf',V(.55,-ROW*1.28,-.05),[0,2],-1,-1],['Intramyofibrillar glycogen','intra',V(-.92,-.12,-.005),[0,3],-1,1],['Mitochondrion','mito',V(.22,1.0,.0),[0,1],1,-1],['Myofibril, cut open','fib',V(.1,-2*ROW+.1,0),[0],1,1],['Lipid droplet','lip',V(-.36,.93,0),[1],-1,1],['T-tubule','tt',V(-.8,.75,-.15),[1],1,1],['Outermost myofibril','fib',V(.2,.2,0),[1],1,1],
+  ['Sarcoplasmic reticulum','sr',V(.3,-3*ROW+.1,-GAP/2+.5),[0],-1,1],['Sarcoplasmic reticulum','sr',V(1.484,-ROW-.1,-GAP/2+.53),[2],1,1],['T-tubule','tt',V(1.4,-ROW+.2,-GAP/2+.5),[2,4],1,1],['Mitochondrion','mito',V(1.1,-ROW*4/3,-.02),[2],-1,1],['Myofibril','fib',V(.1,-ROW-.05,-GAP/2+RF),[2],-1,-1],
+  ['Z-disc','fib',V(-1.1,.3,0),[3],1,-1],['A-band: thick and thin filaments','fib',V(-.35,.15,0),[3],1,-1],['I-band: thin filaments only','fib',V(-1.28,.02,0),[3],-1,-1],['Terminal cisterna','sr',V(1.4-.084,-ROW-.02,-GAP/2+.54),[4],-1,-1],['Terminal cisterna','sr',V(1.4+.084,-ROW-.12,-GAP/2+.54),[4],1,-1],['Intermyofibrillar glycogen','imf',V(1.22,-ROW-.1,-.06),[4],-1,1]];
+ // glycogen labels point at a real particle that is still there at the lowest content
+ const home=LB.map(l=>l[2].clone()),snap=()=>LB.forEach((l,q)=>{if(!KEY.includes(l[1]))return;const c=cloud[S.ty][l[1]],a=c.o.geometry.attributes.position.array,n=c.n*.03,h=home[q];let b=1e9,at=0;for(let i=0;i<n;i++){const d=(a[i*3]-h.x)**2+(a[i*3+1]-h.y)**2+(6*(a[i*3+2]-h.z))**2;if(d<b){b=d;at=i}}l[2].set(a[at*3],a[at*3+1],a[at*3+2])});
+ const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),box=$('#labels');box.append(svg);
+ const lbs=LB.map(([t,part,pos,vs,sx,sy])=>{const b=document.createElement('button');b.textContent=t;b.style.setProperty('--c',PARTS[part].c);b.onclick=()=>select(part);const l=document.createElementNS(NS,'line'),c=document.createElementNS(NS,'circle');c.setAttribute('r',3.5);svg.append(l,c);box.append(b);return{part,pos,vs,sx,sy,b,l,c,w:0}});
+ let lastView=0;
+ const drawLabels=()=>{const w=stage.clientWidth,h=stage.clientHeight,used=[],v=cam.position.clone().sub(ctl.target).normalize(),facing=v.z>.45&&v.y>-.5; // labels name points on the front cut face
+  for(const k of lbs){const p=k.pos.clone(),alive=S.on[k.part]&&(PARTS[k.part].pool||S.fade>10);let show=S.lab&&facing&&alive&&k.vs.includes(lastView);
+   if(show){p.project(cam);const x=(p.x+1)/2*w,y=(1-p.y)/2*h;show=p.z<1&&x>4&&x<w-4&&y>54&&y<h-70;if(show){const bw=k.w||(k.b.style.display='',k.w=k.b.offsetWidth),bh=28;let ok=false;
+     for(const[ex,ey]of[[k.sx,k.sy],[-k.sx,k.sy],[k.sx,-k.sy],[-k.sx,-k.sy]])for(const g of[44,80,118]){if(ok)break;const bx=Math.max(8,Math.min(w-bw-8,ex>0?x+g*.6:x-g*.6-bw)),by=ey>0?y+g:y-g-bh;if(by<(lastView?58:92)||by+bh>h-70||bx+bw>w-72&&by<124||bx+bw>w-150&&by+bh>h-120||used.some(u=>bx<u[0]+u[2]+6&&bx+bw+6>u[0]&&by<u[1]+bh+6&&by+bh+6>u[1]))continue;
+      ok=true;used.push([bx,by,bw]);k.b.style.transform=`translate(${bx}px,${by}px)`;const tx=Math.max(bx,Math.min(bx+bw,x));for(const[a,v]of[['x1',x],['y1',y],['x2',tx],['y2',ey>0?by:by+bh]])k.l.setAttribute(a,v);k.c.setAttribute('cx',x);k.c.setAttribute('cy',y)}show=ok}}
+   const v=show?'':'none';k.b.style.display=k.l.style.display=k.c.style.display=v}};
+ // ---- views: name, target, extents, direction, selected part
+ const VIEWS=[['Whole block',V(0,-.62,-.9),[5.7,6.9],[.42,.34,1],null],['Subsarcolemmal',V(.1,.85,-.1),[2.9,1.5],[.12,.42,1],'ss'],['Intermyofibrillar',V(1.0,-ROW*.95,-.2),[1.75,1.2],[.14,.16,1],'imf'],['Intramyofibrillar',V(-1.02,-.02,0),[1.25,.82],[.05,.08,1],'intra'],['Triad',V(1.36,-ROW-.06,-.1),[.8,.56],[.12,.2,1],'tt']];
+ const calm=matchMedia('(prefers-reduced-motion:reduce)');let fly=null,raf=0;
+ const go=(t,p)=>{if(calm.matches){ctl.target.copy(t);cam.position.copy(p);kick();return}fly={t0:performance.now(),a:ctl.target.clone(),b:t,oa:cam.position.clone().sub(ctl.target),ob:p.clone().sub(t)};kick()};
+ const pose=i=>{const[,t,[w,h],d]=VIEWS[i],k=Math.tan(15*PI/180),dist=Math.max(h/2/k,w/2/k/cam.aspect)*1.02;return[t.clone(),t.clone().add(V(...d).normalize().multiplyScalar(dist))]};
+ const mark=()=>$('#views').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===S.view));
+ const view=i=>{S.view=lastView=i;mark();if(VIEWS[i][4])select(VIEWS[i][4]);go(...pose(i))};
+ const leave=()=>{fly=null;if(S.view>=0){S.view=-1;mark()}};
+ $('#views').innerHTML=VIEWS.map(v=>`<button>${v[0]}</button>`).join('');$('#views').onclick=e=>{const b=e.target.closest('button');if(b)view([...b.parentNode.children].indexOf(b))};
+ const zoom=f=>{const o=(fly?fly.ob:cam.position.clone().sub(ctl.target)).clone(),t=(fly?fly.b:ctl.target).clone();o.setLength(Math.max(ctl.minDistance,Math.min(ctl.maxDistance,o.length()*f)));leave();go(t,t.clone().add(o))};
+ $('#zin').onclick=()=>zoom(.62);$('#zout').onclick=()=>zoom(1.6);
+ let tw=null;const show=(k,v)=>{const c=cloud[S.ty][k],u=c.o.material.uniforms;c.now=v;c.o.geometry.setDrawRange(0,Math.round(v[0]));u.m.value=v[1];u.sd.value=v[2]};
+ const frame=now=>{raf=0;let more=false;if(fly){const t=Math.min(1,(now-fly.t0)/1100),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,la=fly.oa.length(),lb=fly.ob.length();ctl.target.lerpVectors(fly.a,fly.b,e);cam.position.copy(fly.oa).normalize().lerp(fly.ob.clone().normalize(),e).normalize().multiplyScalar(la*Math.pow(lb/la,e)).add(ctl.target);if(t<1)more=true;else fly=null}
+  if(tw){const t=Math.min(1,(now-tw.t0)/900);KEY.forEach((k,i)=>show(k,tw.a[i].map((x,q)=>x+(tw.b[i][q]-x)*t)));if(t<1)more=true;else tw=null}
+  render();if(more)kick()};
+ const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+ const render=()=>{ctl.update();const d=cam.position.distanceTo(ctl.target);cam.near=Math.max(.01,d*.02);cam.far=d+12;cam.updateProjectionMatrix();cam.updateMatrixWorld();U.uS.value=R.domElement.height/(2*Math.tan(15*PI/180));$('#head').classList.toggle('in',S.view!==0);R.render(scene,cam);drawLabels();
+  const px=stage.clientHeight/(2*Math.tan(15*PI/180)*d),L=[2,1,.5,.2,.1,.05,.02].find(l=>l*px<150)||.02;$('#bar span').textContent=L>=1?L+' µm':Math.round(L*1000)+' nm';$('#bar i').style.width=L*px+'px'};
+ ctl.addEventListener('change',kick);ctl.addEventListener('start',leave);
+ // ---- picking
+ const ray=new T.Raycaster();const pick=e=>{const r=cv.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);const ms=[];for(const k in groups)if(groups[k].visible&&(PARTS[k].pool||S.fade>25))ms.push(...groups[k].children.filter(m=>m.visible));ray.params.Points.threshold=.014;
+  return ray.intersectObjects(ms).filter(h=>h.point.z<.012&&h.point.z>ZB-.012&&Math.abs(h.point.x)<HX+.01)[0]};
+ let dn=null;cv.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY]});
+ cv.addEventListener('click',e=>{if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>5)return;const h=pick(e);if(h)select(h.object.userData.part)});
+ cv.addEventListener('dblclick',e=>{const h=pick(e);if(!h)return;leave();const o=cam.position.clone().sub(ctl.target);o.setLength(Math.max(ctl.minDistance,o.length()*.4));go(h.point.clone(),h.point.clone().add(o))});
+ // ---- panel
+ for(const k in PARTS)$(PARTS[k].pool?'#po':'#st').insertAdjacentHTML('beforeend',`<div class="row ${PARTS[k].pool?'':'st'}" data-k="${k}" style="--c:${PARTS[k].c}"><button><i></i>${PARTS[k].n}</button><label><input type="checkbox" id="show-${k}" aria-label="Show ${PARTS[k].n}"></label></div>`);
+ const select=k=>{S.sel=k;for(const r of document.querySelectorAll('.row'))r.classList.toggle('sel',r.dataset.k===k);$('#info h2').textContent=PARTS[k].n+(PARTS[k].pool?' glycogen':'');$('#info p').innerHTML=cite(PARTS[k].d);for(const m of mats)m.emissive.copy(m.color).multiplyScalar(m.userData.part===k?.14:0);kick()};
+ const shows=()=>{for(const k in PARTS){groups[k].visible=S.on[k]&&(PARTS[k].pool||S.fade>0);$('#show-'+k).checked=S.on[k]}kick()};
+ for(const id of['#po','#st']){$(id).onclick=e=>{const b=e.target.closest('button');if(b)select(b.parentNode.dataset.k)};$(id).onchange=e=>{S.on[e.target.closest('.row').dataset.k]=e.target.checked;shows()}}
+ const fade=()=>{const f=S.fade/100,tr=f<1;for(const m of mats){if(m.transparent!==tr)m.needsUpdate=true;m.transparent=tr;m.depthWrite=!tr;m.opacity=f*f*.9+(tr?0:.1)}$('#fade').value=S.fade;$('#fadev').textContent=S.fade+'%';shows()};
+ $('#fade').oninput=e=>{S.fade=+e.target.value;fade()};$('#lab').checked=S.lab;$('#lab').onchange=e=>{S.lab=e.target.checked;kick()};
+ $('#who').innerHTML=DATA.map((d,i)=>`<option value="${i}">${d.n}</option>`).join('');
+ const num=x=>x>=10?x.toFixed(x%1&&x<100?1:0):x.toFixed(2).replace(/0$/,'');
+ const content=quick=>{const d=DATA[S.who],t=d.t[S.t],o=d.t[0];$('#who').value=S.who;$('#time').innerHTML=d.t.map((x,i)=>`<button aria-pressed="${i===S.t}">${x.n}</button>`).join('');
+  $('#bars').innerHTML=KEY.map((k,i)=>`<div class="b" style="--c:${PARTS[k].c}"><h4>${PARTS[k].n}<span>${t.d?'':'about '}${dia(t,S.ty,i)[0]} nm particles</span></h4>${[0,1].map(q=>`<div class="${q===S.ty?'':'dim'}"><span>Type ${q+1}</span><u><i style="width:${t.v[q][i]/MAX[i]*100}%"></i></u><b>${S.t?Math.round(t.v[q][i]/o.v[q][i]*100)+'%'+(t.ns&&t.ns[q][i]?'*':''):num(t.v[q][i])}</b></div>`).join('')}</div>`).join('');
+  $('#unit').textContent=(S.t?`Numbers are the percentage of the ${o.n.toLowerCase()} value.${t.ns&&t.ns.flat().some(Boolean)?' * Change not statistically significant.':''}`:'Numbers are × 10⁻³ µm³ of glycogen per µm³ of fibre space, or per µm² of fibre surface for the subsarcolemmal pool.')+(t.d?'':' This study’s particle sizes are not given in the papers used, so typical resting sizes are drawn.');
+  $('#src').innerHTML=cite(d.s);
+  const to=KEY.map((k,i)=>{const[m,sd]=dia(t,S.ty,i);return[Math.min(cloud[S.ty][k].n,need(t,S.ty,i)),m/1000,sd/1000]});if(quick||calm.matches){tw=null;KEY.forEach((k,i)=>show(k,to[i]))}else tw={t0:performance.now(),a:KEY.map(k=>cloud[S.ty][k].now),b:to};kick()};
+ const fibre=()=>{fill(S.ty);for(const k in groups)for(const m of groups[k].children)if(m.userData.ty!==undefined)m.visible=m.userData.ty===S.ty;zw(TYPE[S.ty].z);snap();document.querySelectorAll('#ty button').forEach((b,i)=>b.setAttribute('aria-pressed',i===S.ty));
+  $('#tyn').innerHTML=cite(S.ty?'Fewer mitochondria {nielsen11}, thinner Z-disc {jensen20}':'More mitochondria {nielsen11}, thicker Z-disc {jensen20}');content(true)};
+ $('#ty').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=[...b.parentNode.children].indexOf(b);if(i===S.ty)return;S.ty=i;document.querySelectorAll('#ty button').forEach((x,q)=>x.setAttribute('aria-pressed',q===i));if(cloud[i])return fibre();$('#tyn').textContent='Placing glycogen particles…';setTimeout(fibre,40)};
+ for(const p of document.querySelectorAll('[data-c]'))p.innerHTML=cite(p.textContent);
+ $('#refs').innerHTML=Object.values(REF).map(x=>`<li>${x[2]} <a href="https://doi.org/${x[1]}">https://doi.org/${x[1]}</a></li>`).join('');
+ $('#who').onchange=e=>{S.who=+e.target.value;S.t=0;content()};$('#time').onclick=e=>{const b=e.target.closest('button');if(b){S.t=[...b.parentNode.children].indexOf(b);content()}};
+ const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(S.view>=0&&!fly){const[t,p]=pose(S.view);ctl.target.copy(t);cam.position.copy(p)}render()};
+ if(S.view<0)S.view=0;lastView=S.view;mark();select(S.sel);fibre();fade();stage.prepend(cv);$('#wait').remove();resize();const ro=new ResizeObserver(resize);ro.observe(stage);
+ document.fonts?.ready.then(()=>{for(const k of lbs)k.w=0;kick()});window.claude?.hot?.snapshot?.(()=>S);
+};
+if(!T||!T.OrbitControls)$('#wait').textContent='The 3D library did not load. Check the connection and reload the page.';
+else{const go=d=>requestAnimationFrame(()=>setTimeout(()=>start(d),30)),h=window.claude?.hot;h?.ready?h.ready(go):go(h?.data)}
+}
+</script></body></html>
