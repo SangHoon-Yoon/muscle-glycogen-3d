@@ -50,8 +50,7 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02e
 <style>
 aside{background:var(--panel);padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:18px}aside>*{flex:none}
 h2{font-size:20px;line-height:1.2;margin:0 0 6px}h3{font-size:15px;margin:0 0 4px}
-aside h3,aside .top,.fold:not(.cap)>summary{background:var(--bg);border-left:4px solid var(--accent);border-radius:6px;padding:7px 10px;margin:0 0 10px;font-size:15px;font-weight:700}aside .top{margin:0}
-aside>section+section{border-top:1px solid var(--line);padding-top:16px}
+aside{gap:10px!important}.sec>summary{background:var(--accent);color:var(--on);border-radius:8px;padding:6px 12px;font-size:15px;font-weight:700;min-height:42px}.sec[open]>summary{margin-bottom:10px}.sec>summary output{margin-left:auto;font-weight:600}.sec>summary:hover{filter:brightness(1.25)}
 aside p{margin:0;font-size:15px}
 .row{display:grid;grid-template-columns:1fr 44px;align-items:center;border-radius:8px}.row.sel{background:var(--bg)}
 .row>button{display:flex;align-items:center;gap:10px;min-height:44px;border:0;background:none;text-align:left;font-weight:600;padding:4px 8px}
@@ -59,7 +58,7 @@ aside p{margin:0;font-size:15px}
 .row label{display:grid;place-items:center;height:44px}input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--accent);margin:0}
 #st{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 10px}#st .row{grid-template-columns:1fr 30px}#st .row>button{font-size:14px;font-weight:500;padding:4px;gap:7px;line-height:1.2}
 .top{display:flex;justify-content:space-between;font-weight:600;font-size:15px}input[type=range]{width:100%;height:44px;accent-color:var(--accent);margin:0}
-#info{min-height:262px}
+#info>[open]{min-height:262px}
 select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px}
 #time{display:flex;gap:6px;margin:8px 0 12px}#time button{flex:1 1 auto;min-height:44px;border:1px solid var(--line);border-radius:8px;background:none;font-size:13.5px;font-weight:600;padding:2px 5px;line-height:1.15}#time [aria-pressed=true]{background:var(--accent);color:var(--on)}
 #sg{border:1px solid var(--line);border-radius:8px;padding:4px 10px 6px;margin:0 0 8px;font-size:13.5px}#sg legend{font-weight:600;padding:0 4px}#sg label{display:flex;align-items:center;gap:8px;min-height:32px}#sg input{width:20px;height:20px}.gc .fx{margin:1px 0 0;font-size:12.5px;color:var(--soft);line-height:1.35}.gc{margin-bottom:10px}.gc h4{margin:0;font-size:14px;display:flex;align-items:center;gap:7px}.gc h4 i{width:11px;height:11px;border-radius:50%;background:var(--c)}
@@ -72,15 +71,15 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px
 .note{font-size:13.5px!important;color:var(--soft)}.note+.note{margin-top:8px}ul.note{margin:0;padding-left:1.1em}
 </style>
 <aside id="side">
- <section><h3>Glycogen pools</h3><div id="po"></div></section>
- <section><label class="top" for="fade"><span>Structure opacity</span><output id="fadev"></output></label><input type="range" id="fade" min="0" max="100" step="5" value="100"><p class="note">Lower this to see the three pools as clouds in 3D.</p></section>
- <section><h3>Structures</h3><div id="st"></div><label for="lab" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 8px;font-weight:600;font-size:15px">All labels<input type="checkbox" id="lab" checked></label></section>
- <section id="info" aria-live="polite"><h3>Selected part</h3><h2></h2><p></p></section>
- <section><h3><label for="who">Glycogen content with exercise</label></h3><select id="who"></select><div id="time" role="group" aria-label="Time point"></div><fieldset id="sg"><legend>Show significance</legend><label><input type="checkbox" data-s="time" checked><span>Change with exercise <span class="k">(<b>*</b> type 1, <b>†</b> type 2)</span></span></label><label><input type="checkbox" data-s="type" checked><span>Type 1 compared with type 2 <span class="k">(<b>§</b>)</span></span></label><label><input type="checkbox" data-s="fx" checked><span>Main and interaction effects <span class="k">(text under each chart title)</span></span></label></fieldset><div id="leg"></div><div id="bars"></div><details class="fold cap"><summary>Figure caption</summary><p class="note" id="unit"></p><p class="note" id="src"></p></details></section>
- <section><details class="fold"><summary>What is measured and what is drawn</summary>
+ <section><details class="fold sec" open><summary>Glycogen pools</summary><div id="po"></div></details></section>
+ <section><details class="fold sec" open><summary>Structure opacity <output id="fadev"></output></summary><input type="range" aria-label="Structure opacity" id="fade" min="0" max="100" step="5" value="100"><p class="note">Lower this to see the three pools as clouds in 3D.</p></details></section>
+ <section><details class="fold sec" open><summary>Structures</summary><div id="st"></div><label for="lab" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 8px;font-weight:600;font-size:15px">All labels<input type="checkbox" id="lab" checked></label></details></section>
+ <section id="info" aria-live="polite"><details class="fold sec" open><summary>Selected part</summary><h2></h2><p></p></details></section>
+ <section><details class="fold sec" open><summary>Glycogen content with exercise</summary><select id="who" aria-label="Study"></select><div id="time" role="group" aria-label="Time point"></div><fieldset id="sg"><legend>Show significance</legend><label><input type="checkbox" data-s="time" checked><span>Change with exercise <span class="k">(<b>*</b> type 1, <b>†</b> type 2)</span></span></label><label><input type="checkbox" data-s="type" checked><span>Type 1 compared with type 2 <span class="k">(<b>§</b>)</span></span></label><label><input type="checkbox" data-s="fx" checked><span>Main and interaction effects <span class="k">(text under each chart title)</span></span></label></fieldset><div id="leg"></div><div id="bars"></div><details class="fold cap"><summary>Figure caption</summary><p class="note" id="unit"></p><p class="note" id="src"></p></details></details></section>
+ <section><details class="fold sec"><summary>What is measured and what is drawn</summary>
   <p class="note" data-c>The 3D block is a generic fibre: its glycogen, mitochondria and Z-disc width are the mean of the type 1 and type 2 values, which the papers do not report themselves. The charts show both fibre types as measured. Measured: the amount of glycogen in each pool. The number of particles drawn is that amount divided by the average particle volume: measured sizes for the weightlifters {hokken}, and typical resting sizes elsewhere {ort15 jensen22}. Values read from plots are approximate.</p>
   <p class="note">Drawn by eye: the position of each particle, how strongly each pool gathers near the Z-disc, and the organelles beneath the sarcolemma, which are the same for both fibre types. Myofibrils are tidier and spaced a little wider than in life. Nuclei, capillaries and titin are left out.</p></details></section>
- <section><details class="fold" id="refbox"><summary>References</summary><ol class="note" id="refs"></ol></details></section>
+ <section><details class="fold sec" id="refbox"><summary>References</summary><ol class="note" id="refs"></ol></details></section>
 </aside>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -289,7 +288,7 @@ const start=saved=>{
  cv.addEventListener('dblclick',e=>{const h=pick(e);if(!h)return;leave();const o=cam.position.clone().sub(ctl.target);o.setLength(Math.max(ctl.minDistance,o.length()*.4));go(h.point.clone(),h.point.clone().add(o))});
  // ---- panel
  for(const k in PARTS)$(PARTS[k].pool?'#po':'#st').insertAdjacentHTML('beforeend',`<div class="row ${PARTS[k].pool?'':'st'}" data-k="${k}" style="--c:${PARTS[k].c}"><button><i></i>${PARTS[k].n}</button><label><input type="checkbox" id="show-${k}" aria-label="Show ${PARTS[k].n}"></label></div>`);
- const select=k=>{S.sel=k;for(const r of document.querySelectorAll('.row'))r.classList.toggle('sel',r.dataset.k===k);$('#info h2').textContent=PARTS[k].n+(PARTS[k].pool?' glycogen':'');$('#info p').innerHTML=cite(PARTS[k].d);for(const m of mats)m.emissive.copy(m.color).multiplyScalar(m.userData.part===k?.14:0);kick()};
+ const select=k=>{S.sel=k;$('#info>details').open=true;for(const r of document.querySelectorAll('.row'))r.classList.toggle('sel',r.dataset.k===k);$('#info h2').textContent=PARTS[k].n+(PARTS[k].pool?' glycogen':'');$('#info p').innerHTML=cite(PARTS[k].d);for(const m of mats)m.emissive.copy(m.color).multiplyScalar(m.userData.part===k?.14:0);kick()};
  const shows=()=>{for(const k in PARTS){groups[k].visible=S.on[k]&&(PARTS[k].pool||S.fade>0);$('#show-'+k).checked=S.on[k]}kick()};
  for(const id of['#po','#st']){$(id).onclick=e=>{const b=e.target.closest('button');if(b)select(b.parentNode.dataset.k)};$(id).onchange=e=>{S.on[e.target.closest('.row').dataset.k]=e.target.checked;shows()}}
  const fade=()=>{const f=S.fade/100,tr=f<1;for(const m of mats){if(m.transparent!==tr)m.needsUpdate=true;m.transparent=tr;m.depthWrite=true;m.opacity=f}$('#fade').value=S.fade;$('#fadev').textContent=S.fade+'%';shows()};
