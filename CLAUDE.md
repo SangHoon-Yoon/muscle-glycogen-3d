@@ -12,7 +12,9 @@ This repository is an interactive 3D teaching and research model of subcellular 
   - `REF`: the papers. Each has a short key, a DOI and a full citation.
   - `PARTS`: every structure and glycogen pool, its colour and the text shown when it is clicked. `{key}` in text becomes a citation in parentheses, `[key]` an inline citation.
   - `DATA`: glycogen content by study, time point and fibre type, in the order intermyofibrillar, intramyofibrillar, subsarcolemmal. `d` holds measured particle diameters, `ns` marks changes that were not statistically significant.
-  - `TYPE`: mitochondrial volume and Z-disc width for type 1 and type 2 fibres.
+  - `TYPE`: mitochondrial volume and Z-disc width for type 1, type 2 and the generic fibre (index 2).
+- The 3D block always shows a generic fibre (`S.ty = 2`): glycogen, particle size, mitochondria and Z-disc width are the mean of type 1 and type 2, computed at load time from `DATA`. The charts show both fibre types as measured. There is no fibre type switch, by the authors' choice.
+- Significance: a time point is a significant change from the first time point unless `ns` marks it. Charts use * for type 1 and † for type 2.
 - The number of glycogen particles drawn is the measured glycogen volume divided by the mean particle volume, so content and particle size must both come from data.
 
 ## Scientific rules

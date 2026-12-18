@@ -58,21 +58,19 @@ aside p{margin:0;font-size:15px}
 select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px}
 #time{display:flex;gap:6px;margin:8px 0 12px}#time button{flex:1 1 auto;min-height:44px;border:1px solid var(--line);border-radius:8px;background:none;font-size:13.5px;font-weight:600;padding:2px 5px;line-height:1.15}#time [aria-pressed=true]{background:var(--accent);color:var(--on)}
 .gc{margin-bottom:10px}.gc h4{margin:0;font-size:14px;display:flex;align-items:center;gap:7px}.gc h4 i{width:11px;height:11px;border-radius:50%;background:var(--c)}
-.gc svg{display:block;width:100%;height:auto;overflow:visible;font-size:11.5px;font-variant-numeric:tabular-nums}.gc text{fill:var(--soft)}.gc .v{fill:var(--ink);font-weight:600}.gc .grid{stroke:var(--line)}.gc .ax{stroke:var(--soft);opacity:.6}.gc .band{fill:var(--bg)}.gc [data-t]{cursor:pointer}
+.gc svg{display:block;width:100%;height:auto;overflow:visible;font-size:11.5px;font-variant-numeric:tabular-nums}.gc text{fill:var(--soft)}.gc .sig{font-size:15px}.gc .v{fill:var(--ink);font-weight:600}.gc .grid{stroke:var(--line)}.gc .ax{stroke:var(--soft);opacity:.6}.gc .band{fill:var(--bg)}.gc [data-t]{cursor:pointer}
 #leg{display:flex;gap:16px;font-size:13px;color:var(--soft);margin:2px 0 6px}#leg span{display:flex;align-items:center;gap:6px}#leg svg{overflow:visible}
-#ty{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}#ty button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:none;font-weight:600}#ty [aria-pressed=true]{background:var(--accent);color:var(--on)}
 #refs{padding-left:1.5em}#refs li{margin-bottom:8px;overflow-wrap:anywhere}
 .note{font-size:13.5px!important;color:var(--soft)}.note+.note{margin-top:8px}ul.note{margin:0;padding-left:1.1em}
 </style>
 <aside>
- <section><h3>Fibre type</h3><div id="ty" role="group" aria-label="Fibre type"><button>Type 1</button><button>Type 2</button></div><p class="note" id="tyn"></p></section>
  <section><h3>Glycogen pools</h3><div id="po"></div></section>
  <section id="info" aria-live="polite"><h2></h2><p></p></section>
  <section><h3><label for="who">Glycogen content</label></h3><select id="who"></select><div id="time" role="group" aria-label="Time point"></div><div id="leg"></div><div id="bars"></div><p class="note" id="unit"></p><p class="note" id="src"></p></section>
  <section><label class="top" for="fade"><span>Structure opacity</span><output id="fadev"></output></label><input type="range" id="fade" min="0" max="100" step="5" value="100"><p class="note">Lower this to see the three pools as clouds in 3D.</p></section>
- <section><h3>Structures</h3><div id="st"></div><label class="top" for="lab" style="padding:10px 5px 0 4px">Labels<input type="checkbox" id="lab" checked></label></section>
+ <section><h3>Structures</h3><div id="st"></div><label for="lab" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 8px;font-weight:600;font-size:15px">Labels<input type="checkbox" id="lab" checked></label></section>
  <section><h3>What is measured and what is drawn</h3>
-  <p class="note" data-c>Measured: the amount of glycogen in each pool. The number of particles drawn is that amount divided by the average particle volume: measured sizes for the weightlifters {hokken}, and typical resting sizes elsewhere {ort15 jensen22}. Values read from plots are approximate.</p>
+  <p class="note" data-c>The 3D block is a generic fibre: its glycogen, mitochondria and Z-disc width are the mean of the type 1 and type 2 values, which the papers do not report themselves. The charts show both fibre types as measured. Measured: the amount of glycogen in each pool. The number of particles drawn is that amount divided by the average particle volume: measured sizes for the weightlifters {hokken}, and typical resting sizes elsewhere {ort15 jensen22}. Values read from plots are approximate.</p>
   <p class="note">Drawn by eye: the position of each particle, how strongly each pool gathers near the Z-disc, and the organelles beneath the sarcolemma, which are the same for both fibre types. Myofibrils are tidier and spaced a little wider than in life. Nuclei, capillaries and titin are left out.</p></section>
  <section><h3>References</h3><ol class="note" id="refs"></ol></section>
 </aside>
@@ -96,7 +94,7 @@ const PARTS={
  imf:{n:'Intermyofibrillar',c:'#12994a',pool:1,d:'Between the myofibrils, mainly level with the I-band and close to mitochondria and the sarcoplasmic reticulum {ort13}. It is the largest pool in both fibre types, about 80% of the total at rest {nielsen11 hokken}. Heavy resistance exercise lowered it by 33% in type 1 and 48% in type 2 fibres {hokken}. In rat soleus, the calcium pumps appeared to draw only on this pool {nielsen22}.'},
  intra:{n:'Intramyofibrillar',c:'#ee6a12',pool:1,d:'Inside the myofibrils, in rows between the filaments and mainly in the I-band {ort13}. After a 1 hour ski race it was the most depleted pool in both fibre types {nielsen11}. Heavy resistance exercise lowered it by 54% in type 2 fibres, leaving about half of them with very low levels, with no significant change in type 1 {hokken}. After 60 minutes of cycling, its content in type 1 fibres was the only pool that independently predicted time to exhaustion {jensen20}.'},
  mem:{n:'Sarcolemma',c:'#e5ad93',d:'The surface membrane of the fibre, drawn as two layers and folded back to show the glycogen beneath it. It is drawn several times thicker than in life.'},
- mito:{n:'Mitochondria',c:'#a8718a',d:'Found beneath the sarcolemma and between the myofibrils, with glycogen often packed against them {ort15}. Between the myofibrils they filled about 11% of the space in type 1 and 5% in type 2 fibres of elite skiers {nielsen11}. The model keeps that 2.2 to 1 ratio, but at about a third of the measured amount, because its myofibrils are too regular to fit more.'},
+ mito:{n:'Mitochondria',c:'#a8718a',d:'Found beneath the sarcolemma and between the myofibrils, with glycogen often packed against them {ort15}. Between the myofibrils they filled about 11% of the space in type 1 and 5% in type 2 fibres of elite skiers {nielsen11}. The model draws the mean of the two fibre types, at about a third of the measured amount, because its myofibrils are too regular to fit more.'},
  sr:{n:'Sarcoplasmic reticulum',c:'#8fb4d0',d:'The calcium store wrapped around each myofibril. Glycogen particles and the enzymes that break them down sit next to its membrane, so they can supply its calcium pumps locally {nielsen22}. It is drawn the same in both fibre types.'},
  tt:{n:'T-tubules',c:'#dcb62f',d:'Inward extensions of the sarcolemma at the junction of the A-band and I-band. With the sarcoplasmic reticulum they form the triad, a gap about 12 nm wide where diffusion is restricted {ort13}. In rat soleus, sodium–potassium pumps were linked to intramyofibrillar glycogen {nielsen22}.'},
  fib:{n:'Myofibrils',c:'#c3a3a8',d:'Bundles of thick and thin filaments, about 1 µm across. The front ones are cut open to show the glycogen between the filaments. The Z-disc is wider in type 1 (91 nm) than in type 2 fibres (77 nm), which is one way the two are told apart {jensen20}.'},
@@ -113,12 +111,13 @@ const DATA=[
   t:[{n:'Rest',v:[[26.9,2.5,103],[26.5,1.97,66]]},{n:'60 min',v:[[16.9,2.1,32],[17.1,1.86,35]],ns:[[0,1,0],[0,1,0]]},{n:'120 min',v:[[8.4,1.05,22],[22.4,1.66,32]],ns:[[0,0,0],[0,1,0]]},{n:'Exhaustion 150 min',v:[[3.7,.47,13],[16.3,1.05,17.5]]}]},
  {n:'Cyclists, mixed diet',s:CYC,t:[{n:'Rest',v:[[20.6,2.5,45],[22,2.37,45]]},{n:'60 min',v:[[9.2,.89,22.5],[18.6,1.69,29]]},{n:'Exhaustion 112 min',v:[[4.4,.48,9],[18.2,1.74,21.5]]}]},
  {n:'Cyclists, low-carbohydrate diet',s:CYC,t:[{n:'Rest',v:[[16.2,1.15,37],[18,1.36,32.5]]},{n:'Exhaustion 69 min',v:[[3.7,.22,8.5],[10,.91,16]],ns:[[0,0,0],[0,1,0]]}]}];
-const REST=[28,30],CV=.157; // mean resting diameter by fibre type, and spread, where a study gives no sizes
+const REST=[28,30,29],CV=.157; // mean resting diameter by fibre type, and spread, where a study gives no sizes
+const avg=(a,b)=>Array.isArray(a)?a.map((x,i)=>avg(x,b[i])):(a+b)/2;for(const d of DATA)for(const t of d.t){t.v[2]=avg(t.v[0],t.v[1]);if(t.d)t.d[2]=avg(t.d[0],t.d[1])}
 const dia=(t,ty,i)=>t.d?t.d[ty][i]:[REST[ty],REST[ty]*CV];
 const KEY=['imf','intra','ss'],MAX=[0,1,2].map(i=>Math.max(...DATA.flatMap(d=>d.t.flatMap(t=>t.v.map(v=>v[i])))));
-const S={view:0,sel:'imf',on:Object.fromEntries(Object.keys(PARTS).map(k=>[k,true])),lab:true,who:0,t:0,fade:100,ty:0};
+const S={view:0,sel:'imf',on:Object.fromEntries(Object.keys(PARTS).map(k=>[k,true])),lab:true,who:0,t:0,fade:100,ty:2};
 const start=saved=>{
- if(saved&&saved.on)Object.assign(S,saved);
+ if(saved&&saved.on)Object.assign(S,saved);S.ty=2;
  let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){$('#wait').textContent='This browser could not start 3D graphics. Try turning on hardware acceleration, or open the page in another browser.';return}
  const stage=$('#stage'),cv=R.domElement;R.setPixelRatio(Math.min(devicePixelRatio,2));R.localClippingEnabled=true;
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.01,100);scene.add(cam);
@@ -178,7 +177,7 @@ const start=saved=>{
  function mixr(a,b){return a+(b-a)*rnd()}
  // between the myofibrils: in the gaps where three myofibrils meet, plus short bridges level with the Z-disc
  const gaps=[];for(let i=0;i<ghosts.length;i++)for(let j=i+1;j<ghosts.length;j++)for(let k=j+1;k<ghosts.length;k++){const[a,b,c]=[ghosts[i],ghosts[j],ghosts[k]],d=(p,q)=>Math.abs(Math.hypot(p.y-q.y,p.z-q.z)-GAP)<.02;if(d(a,b)&&d(b,c)&&d(a,c)){const y=(a.y+b.y+c.y)/3,z=(a.z+b.z+c.z)/3;if(y<-.2&&y>BOT+.1&&z<.05&&z>ZB-.05)gaps.push({y,z})}}
- const vMy=LX*WZ*(RF-BOT),nSS=ell.length,TYPE=[{f:.0315,z:.091},{f:.0315*5/11,z:.077}];
+ const vMy=LX*WZ*(RF-BOT),nSS=ell.length,TYPE=[{f:.0315,z:.091},{f:.0315*5/11,z:.077},{f:.0315*8/11,z:.084}];
  const E0=ell.slice();
  {const cand=[];for(const g of gaps){for(const z of ZD)cand.push({k:'e',w:g.z>-.05?0:rnd(),a:['mito',z+mixr(-.02,.02),g.y,g.z,.172,.118,.118]});for(const m of[-2.0,0,2.0])cand.push({k:'e',w:g.z>-.05?.62+rnd()*.1:.25+rnd()*.75,a:['mito',m+mixr(-.04,.04),g.y,g.z,mixr(.5,.66),.094,.094]})}
   for(const a of gaps)for(const b of gaps)if((a.y<b.y||a.y===b.y&&a.z<b.z)&&Math.abs(Math.hypot(a.y-b.y,a.z-b.z)-GAP/Math.sqrt(3))<.03&&Math.max(a.z,b.z)<-.08&&Math.min(a.z,b.z)>ZB+.08)for(const z of ZD)cand.push({k:'c',w:.15+rnd()*.85,c:{x:z,a,b}});
@@ -203,7 +202,7 @@ const start=saved=>{
  const pv=(m,sd)=>PI/6*(m**3+3*m*sd*sd)*1e-9,vFib=fib.reduce((a,f)=>a+PI*RF*RF*LX*(f.cut?.5:1),0),area=LX*WZ,SPACE=[vMy,vFib,area];
  const need=(t,ty,i)=>t.v[ty][i]*1e-3*SPACE[i]/pv(...dia(t,ty,i));
  const CE=.044,gx=Math.ceil(LX/CE)+3,gy=Math.ceil((1.6-BOT)/CE)+3,gz=Math.ceil(WZ/CE)+3,headA=new Int32Array(gx*gy*gz);
- const cloud=[null,null],U={uS:{value:1}};
+ const cloud=[null,null,null],U={uS:{value:1}};
  const fill=ty=>{if(cloud[ty])return;headA.fill(-1);const t=TYPE[ty],NM=KEY.map((_,i)=>Math.ceil(Math.max(...DATA.flatMap(d=>d.t.map(x=>need(x,ty,i)))))+2),tot=NM[0]+NM[1]+NM[2],m0=REST[ty]/1000,s0=m0*CV;
   const next=new Int32Array(tot),PX=new Float32Array(tot*3),PZ=new Float32Array(tot),PD=new Float32Array(tot),pools={};let cnt=0;
   const zdev=()=>{let z;do z=gauss();while(Math.abs(z)>3);return z};
@@ -278,31 +277,32 @@ const start=saved=>{
  const num=x=>x>=10?x.toFixed(x%1&&x<100?1:0):x.toFixed(2).replace(/0$/,'');
  const content=quick=>{const d=DATA[S.who],t=d.t[S.t],o=d.t[0];$('#who').value=S.who;$('#time').innerHTML=d.t.map((x,i)=>`<button aria-pressed="${i===S.t}">${x.n}</button>`).join('');
   const multi=d.t.length>2,mins=d.t.map(x=>{const m=x.n.match(/(\d+) min/);return m?+m[1]:0});
-  const W=310,L=34,Rr=multi?46:6,Tp=14,H=96,B=20,xs=multi?q=>L+mins[q]/mins[mins.length-1]*(W-L-Rr):null;
+  const W=310,L=34,Rr=multi?46:6,Tp=multi?16:34,H=multi?100:86,B=20,xs=multi?q=>L+mins[q]/mins[mins.length-1]*(W-L-Rr):null;
   const nice=v=>{const e=10**Math.floor(Math.log10(v)),f=v/e;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e};
   const fmt=x=>x===0?'0':x>=100?''+Math.round(x):x>=1?''+Math.round(x*10)/10:''+Math.round(x*100)/100;
-  const op=q=>q===S.ty?1:.45;
-  $('#leg').innerHTML=[0,1].map(q=>`<span style="opacity:${op(q)}"><svg width="${multi?26:12}" height="12">${multi?`<line x1="0" x2="26" y1="6" y2="6" stroke="var(--ink)" stroke-width="2" ${q?'stroke-dasharray="4 3"':''}/>`:''}<circle cx="${multi?13:6}" cy="6" r="${multi?4:5}" fill="${q?'var(--panel)':'var(--ink)'}" stroke="var(--ink)" stroke-width="2"/></svg>Type ${q+1}</span>`).join('');
+  $('#leg').innerHTML=[0,1].map(q=>`<span><svg width="${multi?26:12}" height="12">${multi?`<line x1="0" x2="26" y1="6" y2="6" stroke="var(--ink)" stroke-width="2" ${q?'stroke-dasharray="4 3"':''}/>`:''}<circle cx="${multi?13:6}" cy="6" r="${multi?4:5}" fill="${q?'var(--panel)':'var(--ink)'}" stroke="var(--ink)" stroke-width="2"/></svg>Type ${q+1}</span>`).join('');
   $('#bars').innerHTML=KEY.map((k,i)=>{const vals=d.t.map(x=>[x.v[0][i],x.v[1][i]]),top=nice(Math.max(...vals.flat())),y=v=>Tp+H-v/top*H;
+   const sig=(n,q)=>n>0&&!(d.t[n].ns&&d.t[n].ns[q][i]),tip=(n,q)=>`Type ${q+1}, ${d.t[n].n}: ${fmt(vals[n][q])}${n?sig(n,q)?', significant change':', change not significant':''}`;
    let g=[0,.5,1].map(f=>`<line class="${f?'grid':'ax'}" x1="${L}" x2="${W-Rr+(multi?8:0)}" y1="${y(top*f)}" y2="${y(top*f)}"/><text x="${L-6}" y="${y(top*f)+4}" text-anchor="end">${fmt(top*f)}</text>`).join('');
-   const ns=(x,q)=>x.ns&&x.ns[q][i]?'*':'';
    if(multi){const bw=Math.min(28,(W-L-Rr)/d.t.length);
-    g=d.t.map((x,q)=>`<g data-t="${q}"><rect class="band" x="${xs(q)-bw/2}" y="${Tp-6}" width="${bw}" height="${H+B+6}" rx="4" opacity="${q===S.t?1:0}"/><text x="${xs(q)}" y="${Tp+H+15}" text-anchor="middle" ${q===S.t?'class="v"':''}>${mins[q]}</text></g>`).join('')+g;
+    g=d.t.map((x,n)=>`<g data-t="${n}"><rect class="band" x="${xs(n)-bw/2}" y="${Tp-12}" width="${bw}" height="${H+B+12}" rx="4" opacity="${n===S.t?1:0}"/><text x="${xs(n)}" y="${Tp+H+15}" text-anchor="middle" ${n===S.t?'class="v"':''}>${mins[n]}</text></g>`).join('')+g;
     const ends=[0,1].map(q=>y(vals[vals.length-1][q]));if(Math.abs(ends[0]-ends[1])<13){const m=(ends[0]+ends[1])/2,s=ends[0]<=ends[1]?-1:1;ends[0]=m+s*6.5;ends[1]=m-s*6.5}
-    for(const q of[1,0]){g+=`<g style="opacity:${op(q)}"><polyline points="${vals.map((v,n)=>xs(n)+','+y(v[q])).join(' ')}" fill="none" stroke="var(--c)" stroke-width="2" ${q?'stroke-dasharray="5 4"':''} stroke-linejoin="round"/>`+
-      vals.map((v,n)=>`<circle cx="${xs(n)}" cy="${y(v[q])}" r="4" fill="${q?'var(--panel)':'var(--c)'}" stroke="var(--c)" stroke-width="2"><title>Type ${q+1}, ${d.t[n].n}: ${fmt(v[q])}${ns(d.t[n],q)?' (change not significant)':''}</title></circle>${ns(d.t[n],q)?`<text x="${xs(n)+5}" y="${y(v[q])-6}" class="v">*</text>`:''}`).join('')+
+    for(const q of[1,0]){const up=vals.map(v=>v[q]>=v[1-q]);g+=`<g><polyline points="${vals.map((v,n)=>xs(n)+','+y(v[q])).join(' ')}" fill="none" stroke="var(--c)" stroke-width="2" ${q?'stroke-dasharray="5 4"':''} stroke-linejoin="round"/>`+
+      vals.map((v,n)=>`<circle cx="${xs(n)}" cy="${y(v[q])}" r="4" fill="${q?'var(--panel)':'var(--c)'}" stroke="var(--c)" stroke-width="2"><title>${tip(n,q)}</title></circle>${sig(n,q)?`<text x="${xs(n)}" y="${up[n]?y(v[q])-7:y(v[q])+16}" text-anchor="middle" class="v sig">${q?'†':'*'}</text>`:''}`).join('')+
       `<text x="${W-Rr+8}" y="${ends[q]+4}" class="v">Type ${q+1}</text></g>`}}
-   else{const gw=(W-L-Rr)/d.t.length,bw=Math.min(34,gw/2-12);
-    g=d.t.map((x,n)=>{const cx=L+gw*(n+.5);return`<g data-t="${n}"><rect class="band" x="${cx-bw-8}" y="${Tp-6}" width="${2*bw+16}" height="${H+B+6}" rx="4" opacity="${n===S.t?1:0}"/>`+
-     [0,1].map(q=>{const v=vals[n][q],x0=q?cx+1:cx-1-bw,h=Math.max(1,v/top*H);return`<g style="opacity:${op(q)}"><path d="M${x0},${Tp+H}V${Tp+H-h+4}q0,-4 4,-4h${bw-8}q4,0 4,4V${Tp+H}Z" fill="var(--c)" ${q?'fill-opacity=".45" stroke="var(--c)" stroke-width="1.5"':''}><title>Type ${q+1}, ${x.n}: ${fmt(v)}${ns(x,q)?' (change not significant)':''}</title></path><text x="${x0+bw/2}" y="${Tp+H-h-4}" text-anchor="middle" class="v">${fmt(v)}${ns(x,q)}</text></g>`}).join('')+
-     `<text x="${cx}" y="${Tp+H+15}" text-anchor="middle" ${n===S.t?'class="v"':''}>${x.n}</text></g>`}).join('')+g}
+   else{const gw=(W-L-Rr)/2,bw=Math.min(34,gw/2-12),cx=n=>L+gw*(n+.5),bx=(n,q)=>q?cx(n)+1:cx(n)-1-bw;
+    g=d.t.map((x,n)=>`<g data-t="${n}"><rect class="band" x="${cx(n)-bw-8}" y="${4}" width="${2*bw+16}" height="${Tp+H+B-4}" rx="4" opacity="${n===S.t?1:0}"/>`+
+     [0,1].map(q=>{const v=vals[n][q],x0=bx(n,q),h=Math.max(1,v/top*H);return`<path d="M${x0},${Tp+H}V${Tp+H-h+4}q0,-4 4,-4h${bw-8}q4,0 4,4V${Tp+H}Z" fill="var(--c)" ${q?'fill-opacity=".45" stroke="var(--c)" stroke-width="1.5"':''}><title>${tip(n,q)}</title></path>`}).join('')+
+     `<text x="${cx(n)}" y="${Tp+H+15}" text-anchor="middle" ${n===S.t?'class="v"':''}>${x.n}</text></g>`).join('')+g;
+    // significance brackets: before and after bars of the same fibre type
+    const lvl=[0,1].map(q=>y(Math.max(vals[0][q],vals[1][q]))),base=Math.min(...lvl)-8;
+    [0,1].forEach(q=>{if(!sig(1,q))return;const yy=Math.max(4,base-q*13),a=bx(0,q)+bw/2,b=bx(1,q)+bw/2;
+     g+=`<path d="M${a},${yy+5}V${yy}H${b}V${yy+5}" fill="none" stroke="var(--ink)" stroke-width="1.2" opacity="${q?.55:1}"/><text x="${(a+b)/2}" y="${yy-2}" text-anchor="middle" class="v sig">${q?'†':'*'}</text>`})}
    return`<div class="gc" style="--c:${PARTS[k].c}"><h4><i></i>${PARTS[k].n}</h4><svg viewBox="0 0 ${W} ${Tp+H+B}" role="img" aria-label="${PARTS[k].n} glycogen, ${d.n}">${g}</svg></div>`}).join('');
-  $('#unit').textContent='Glycogen as × 10⁻³ µm³ per µm³ of fibre space, or per µm² of fibre surface for the subsarcolemmal pool.'+(multi?' Time is minutes of cycling; the last point is exhaustion.':'')+(d.t.some(x=>x.ns&&x.ns.flat().some(Boolean))?' * Change from the first time point not statistically significant.':'')+' The darker type is the one shown in 3D. Click a time point to show it.';
+  $('#unit').textContent='Glycogen as × 10⁻³ µm³ per µm³ of fibre space, or per µm² of fibre surface for the subsarcolemmal pool.'+(multi?' Time is minutes of cycling; the last point is exhaustion.':'')+(multi?' Significant change from rest: * type 1, † type 2.':' Significant change from before to after exercise: * type 1, † type 2.')+' The 3D block shows the mean of both fibre types. Click a time point to show it.';
   $('#src').innerHTML=cite(d.s);
   const to=KEY.map((k,i)=>{const[m,sd]=dia(t,S.ty,i);return[Math.min(cloud[S.ty][k].n,need(t,S.ty,i)),m/1000,sd/1000]});if(quick||calm.matches){tw=null;KEY.forEach((k,i)=>show(k,to[i]))}else tw={t0:performance.now(),a:KEY.map(k=>cloud[S.ty][k].now),b:to};kick()};
- const fibre=()=>{fill(S.ty);for(const k in groups)for(const m of groups[k].children)if(m.userData.ty!==undefined)m.visible=m.userData.ty===S.ty;zw(TYPE[S.ty].z);snap();document.querySelectorAll('#ty button').forEach((b,i)=>b.setAttribute('aria-pressed',i===S.ty));
-  $('#tyn').innerHTML=cite(S.ty?'Fewer mitochondria {nielsen11}, thinner Z-disc {jensen20}':'More mitochondria {nielsen11}, thicker Z-disc {jensen20}');content(true)};
- $('#ty').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=[...b.parentNode.children].indexOf(b);if(i===S.ty)return;S.ty=i;document.querySelectorAll('#ty button').forEach((x,q)=>x.setAttribute('aria-pressed',q===i));if(cloud[i])return fibre();$('#tyn').textContent='Placing glycogen particles…';setTimeout(fibre,40)};
+ const fibre=()=>{fill(S.ty);for(const k in groups)for(const m of groups[k].children)if(m.userData.ty!==undefined)m.visible=m.userData.ty===S.ty;zw(TYPE[S.ty].z);snap();content(true)};
  for(const p of document.querySelectorAll('[data-c]'))p.innerHTML=cite(p.textContent);
  $('#refs').innerHTML=Object.values(REF).map(x=>`<li>${x[2]} <a href="https://doi.org/${x[1]}">https://doi.org/${x[1]}</a></li>`).join('');
  $('#bars').onclick=e=>{const g=e.target.closest('[data-t]');if(g){S.t=+g.dataset.t;content()}};$('#who').onchange=e=>{S.who=+e.target.value;S.t=0;content()};$('#time').onclick=e=>{const b=e.target.closest('button');if(b){S.t=[...b.parentNode.children].indexOf(b);content()}};
