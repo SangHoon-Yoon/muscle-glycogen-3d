@@ -57,7 +57,9 @@ aside p{margin:0;font-size:15px}
 #info{min-height:262px}
 select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px}
 #time{display:flex;gap:6px;margin:8px 0 12px}#time button{flex:1 1 auto;min-height:44px;border:1px solid var(--line);border-radius:8px;background:none;font-size:13.5px;font-weight:600;padding:2px 5px;line-height:1.15}#time [aria-pressed=true]{background:var(--accent);color:var(--on)}
-.b{margin-bottom:11px;font-size:14px}.b h4{margin:0 0 2px;font-size:14px;display:flex;justify-content:space-between}.b h4 span{font-weight:400;color:var(--soft);font-size:13px}.b div{display:grid;grid-template-columns:46px 1fr 44px;gap:8px;align-items:center;line-height:1.35}.b div span{font-size:13px}.b b{font-variant-numeric:tabular-nums;text-align:right}.b u{height:9px;background:var(--bg);border-radius:3px;overflow:hidden}.b u i{display:block;height:100%;background:var(--c)}.b .dim{color:var(--soft)}.b .dim b{font-weight:400}.b .dim i{opacity:.42}
+.gc{margin-bottom:10px}.gc h4{margin:0;font-size:14px;display:flex;align-items:center;gap:7px}.gc h4 i{width:11px;height:11px;border-radius:50%;background:var(--c)}
+.gc svg{display:block;width:100%;height:auto;overflow:visible;font-size:11.5px;font-variant-numeric:tabular-nums}.gc text{fill:var(--soft)}.gc .v{fill:var(--ink);font-weight:600}.gc .grid{stroke:var(--line)}.gc .ax{stroke:var(--soft);opacity:.6}.gc .band{fill:var(--bg)}.gc [data-t]{cursor:pointer}
+#leg{display:flex;gap:16px;font-size:13px;color:var(--soft);margin:2px 0 6px}#leg span{display:flex;align-items:center;gap:6px}#leg svg{overflow:visible}
 #ty{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}#ty button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:none;font-weight:600}#ty [aria-pressed=true]{background:var(--accent);color:var(--on)}
 #refs{padding-left:1.5em}#refs li{margin-bottom:8px;overflow-wrap:anywhere}
 .note{font-size:13.5px!important;color:var(--soft)}.note+.note{margin-top:8px}ul.note{margin:0;padding-left:1.1em}
@@ -66,11 +68,11 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px
  <section><h3>Fibre type</h3><div id="ty" role="group" aria-label="Fibre type"><button>Type 1</button><button>Type 2</button></div><p class="note" id="tyn"></p></section>
  <section><h3>Glycogen pools</h3><div id="po"></div></section>
  <section id="info" aria-live="polite"><h2></h2><p></p></section>
- <section><h3><label for="who">Glycogen content</label></h3><select id="who"></select><div id="time" role="group" aria-label="Time point"></div><div id="bars"></div><p class="note" id="unit"></p><p class="note" id="src"></p></section>
+ <section><h3><label for="who">Glycogen content</label></h3><select id="who"></select><div id="time" role="group" aria-label="Time point"></div><div id="leg"></div><div id="bars"></div><p class="note" id="unit"></p><p class="note" id="src"></p></section>
  <section><label class="top" for="fade"><span>Structure opacity</span><output id="fadev"></output></label><input type="range" id="fade" min="0" max="100" step="5" value="100"><p class="note">Lower this to see the three pools as clouds in 3D.</p></section>
  <section><h3>Structures</h3><div id="st"></div><label class="top" for="lab" style="padding:10px 5px 0 4px">Labels<input type="checkbox" id="lab" checked></label></section>
  <section><h3>What is measured and what is drawn</h3>
-  <p class="note" data-c>Measured: the amount of glycogen in each pool, and particle diameter and its spread. For the weightlifters, diameter was measured before and after exercise in every pool {hokken}. Elsewhere the model uses resting averages of 28 nm in type 1 and 30 nm in type 2 fibres {ort15}, with a spread of about 16% {jensen22}, and shows exercise by removing particles. Values read from plots are approximate.</p>
+  <p class="note" data-c>Measured: the amount of glycogen in each pool. The number of particles drawn is that amount divided by the average particle volume: measured sizes for the weightlifters {hokken}, and typical resting sizes elsewhere {ort15 jensen22}. Values read from plots are approximate.</p>
   <p class="note">Drawn by eye: the position of each particle, how strongly each pool gathers near the Z-disc, and the organelles beneath the sarcolemma, which are the same for both fibre types. Myofibrils are tidier and spaced a little wider than in life. Nuclei, capillaries and titin are left out.</p></section>
  <section><h3>References</h3><ol class="note" id="refs"></ol></section>
 </aside>
@@ -102,7 +104,7 @@ const PARTS={
 // content ×10⁻³ as [intermyofibrillar, intramyofibrillar, subsarcolemmal]; d = measured particle diameter as [mean, SD] nm; ns = pools with no significant change
 const CYC='Thigh muscle, 11 men cycling at 75% of maximal oxygen uptake. Medians read from Figures 5 (type 1) and 6 (type 2) of [jensen20].';
 const DATA=[
- {n:'Weightlifters, resistance session',s:'Thigh muscle, 10 elite male lifters, about 1.5 hours of squats, deadlifts and split squats. Resting medians read from Figure 2, changes as reported in the text, particle diameters from Figure 3 of [hokken]. Particles shrink here while their number barely changes, except beneath the sarcolemma of type 1 fibres, where it tended to rise. In the most depleted fibres, small particles also clustered into crystal-like structures, which are not drawn.',
+ {n:'Weightlifters, resistance session',s:'Thigh muscle, 10 elite male lifters, about 1.5 hours of squats, deadlifts and split squats. Resting medians read from Figure 2 and changes as reported in the text of [hokken].',
   t:[{n:'Before',v:[[25,4.67,46.5],[26,4.17,45.7]],d:[[[25.7,4.2],[26.8,4.3],[25.7,4.3]],[[26.9,4.1],[27.5,4.3],[26.3,4.3]]]},
      {n:'After',v:[[16.75,3.736,42.78],[13.52,1.918,24.22]],ns:[[0,1,1],[0,0,0]],d:[[[23.1,4.2],[23.8,4.2],[22.8,4.5]],[[21.2,4.2],[22.2,4.7],[21,4.4]]]}]},
  {n:'Elite skiers, about 1 hour race',s:'Arm muscle, 10 elite male cross-country skiers. Geometric means read from Figure 2 of [nielsen11].',
@@ -270,13 +272,32 @@ const start=saved=>{
  const select=k=>{S.sel=k;for(const r of document.querySelectorAll('.row'))r.classList.toggle('sel',r.dataset.k===k);$('#info h2').textContent=PARTS[k].n+(PARTS[k].pool?' glycogen':'');$('#info p').innerHTML=cite(PARTS[k].d);for(const m of mats)m.emissive.copy(m.color).multiplyScalar(m.userData.part===k?.14:0);kick()};
  const shows=()=>{for(const k in PARTS){groups[k].visible=S.on[k]&&(PARTS[k].pool||S.fade>0);$('#show-'+k).checked=S.on[k]}kick()};
  for(const id of['#po','#st']){$(id).onclick=e=>{const b=e.target.closest('button');if(b)select(b.parentNode.dataset.k)};$(id).onchange=e=>{S.on[e.target.closest('.row').dataset.k]=e.target.checked;shows()}}
- const fade=()=>{const f=S.fade/100,tr=f<1;for(const m of mats){if(m.transparent!==tr)m.needsUpdate=true;m.transparent=tr;m.depthWrite=!tr;m.opacity=f*f*.9+(tr?0:.1)}$('#fade').value=S.fade;$('#fadev').textContent=S.fade+'%';shows()};
+ const fade=()=>{const f=S.fade/100,tr=f<1;for(const m of mats){if(m.transparent!==tr)m.needsUpdate=true;m.transparent=tr;m.depthWrite=f>.5;m.opacity=f}$('#fade').value=S.fade;$('#fadev').textContent=S.fade+'%';shows()};
  $('#fade').oninput=e=>{S.fade=+e.target.value;fade()};$('#lab').checked=S.lab;$('#lab').onchange=e=>{S.lab=e.target.checked;kick()};
  $('#who').innerHTML=DATA.map((d,i)=>`<option value="${i}">${d.n}</option>`).join('');
  const num=x=>x>=10?x.toFixed(x%1&&x<100?1:0):x.toFixed(2).replace(/0$/,'');
  const content=quick=>{const d=DATA[S.who],t=d.t[S.t],o=d.t[0];$('#who').value=S.who;$('#time').innerHTML=d.t.map((x,i)=>`<button aria-pressed="${i===S.t}">${x.n}</button>`).join('');
-  $('#bars').innerHTML=KEY.map((k,i)=>`<div class="b" style="--c:${PARTS[k].c}"><h4>${PARTS[k].n}<span>${t.d?'':'about '}${dia(t,S.ty,i)[0]} nm particles</span></h4>${[0,1].map(q=>`<div class="${q===S.ty?'':'dim'}"><span>Type ${q+1}</span><u><i style="width:${t.v[q][i]/MAX[i]*100}%"></i></u><b>${S.t?Math.round(t.v[q][i]/o.v[q][i]*100)+'%'+(t.ns&&t.ns[q][i]?'*':''):num(t.v[q][i])}</b></div>`).join('')}</div>`).join('');
-  $('#unit').textContent=(S.t?`Numbers are the percentage of the ${o.n.toLowerCase()} value.${t.ns&&t.ns.flat().some(Boolean)?' * Change not statistically significant.':''}`:'Numbers are × 10⁻³ µm³ of glycogen per µm³ of fibre space, or per µm² of fibre surface for the subsarcolemmal pool.')+(t.d?'':' This study’s particle sizes are not given in the papers used, so typical resting sizes are drawn.');
+  const multi=d.t.length>2,mins=d.t.map(x=>{const m=x.n.match(/(\d+) min/);return m?+m[1]:0});
+  const W=310,L=34,Rr=multi?46:6,Tp=14,H=96,B=20,xs=multi?q=>L+mins[q]/mins[mins.length-1]*(W-L-Rr):null;
+  const nice=v=>{const e=10**Math.floor(Math.log10(v)),f=v/e;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e};
+  const fmt=x=>x===0?'0':x>=100?''+Math.round(x):x>=1?''+Math.round(x*10)/10:''+Math.round(x*100)/100;
+  const op=q=>q===S.ty?1:.45;
+  $('#leg').innerHTML=[0,1].map(q=>`<span style="opacity:${op(q)}"><svg width="${multi?26:12}" height="12">${multi?`<line x1="0" x2="26" y1="6" y2="6" stroke="var(--ink)" stroke-width="2" ${q?'stroke-dasharray="4 3"':''}/>`:''}<circle cx="${multi?13:6}" cy="6" r="${multi?4:5}" fill="${q?'var(--panel)':'var(--ink)'}" stroke="var(--ink)" stroke-width="2"/></svg>Type ${q+1}</span>`).join('');
+  $('#bars').innerHTML=KEY.map((k,i)=>{const vals=d.t.map(x=>[x.v[0][i],x.v[1][i]]),top=nice(Math.max(...vals.flat())),y=v=>Tp+H-v/top*H;
+   let g=[0,.5,1].map(f=>`<line class="${f?'grid':'ax'}" x1="${L}" x2="${W-Rr+(multi?8:0)}" y1="${y(top*f)}" y2="${y(top*f)}"/><text x="${L-6}" y="${y(top*f)+4}" text-anchor="end">${fmt(top*f)}</text>`).join('');
+   const ns=(x,q)=>x.ns&&x.ns[q][i]?'*':'';
+   if(multi){const bw=Math.min(28,(W-L-Rr)/d.t.length);
+    g=d.t.map((x,q)=>`<g data-t="${q}"><rect class="band" x="${xs(q)-bw/2}" y="${Tp-6}" width="${bw}" height="${H+B+6}" rx="4" opacity="${q===S.t?1:0}"/><text x="${xs(q)}" y="${Tp+H+15}" text-anchor="middle" ${q===S.t?'class="v"':''}>${mins[q]}</text></g>`).join('')+g;
+    const ends=[0,1].map(q=>y(vals[vals.length-1][q]));if(Math.abs(ends[0]-ends[1])<13){const m=(ends[0]+ends[1])/2,s=ends[0]<=ends[1]?-1:1;ends[0]=m+s*6.5;ends[1]=m-s*6.5}
+    for(const q of[1,0]){g+=`<g style="opacity:${op(q)}"><polyline points="${vals.map((v,n)=>xs(n)+','+y(v[q])).join(' ')}" fill="none" stroke="var(--c)" stroke-width="2" ${q?'stroke-dasharray="5 4"':''} stroke-linejoin="round"/>`+
+      vals.map((v,n)=>`<circle cx="${xs(n)}" cy="${y(v[q])}" r="4" fill="${q?'var(--panel)':'var(--c)'}" stroke="var(--c)" stroke-width="2"><title>Type ${q+1}, ${d.t[n].n}: ${fmt(v[q])}${ns(d.t[n],q)?' (change not significant)':''}</title></circle>${ns(d.t[n],q)?`<text x="${xs(n)+5}" y="${y(v[q])-6}" class="v">*</text>`:''}`).join('')+
+      `<text x="${W-Rr+8}" y="${ends[q]+4}" class="v">Type ${q+1}</text></g>`}}
+   else{const gw=(W-L-Rr)/d.t.length,bw=Math.min(34,gw/2-12);
+    g=d.t.map((x,n)=>{const cx=L+gw*(n+.5);return`<g data-t="${n}"><rect class="band" x="${cx-bw-8}" y="${Tp-6}" width="${2*bw+16}" height="${H+B+6}" rx="4" opacity="${n===S.t?1:0}"/>`+
+     [0,1].map(q=>{const v=vals[n][q],x0=q?cx+1:cx-1-bw,h=Math.max(1,v/top*H);return`<g style="opacity:${op(q)}"><path d="M${x0},${Tp+H}V${Tp+H-h+4}q0,-4 4,-4h${bw-8}q4,0 4,4V${Tp+H}Z" fill="var(--c)" ${q?'fill-opacity=".45" stroke="var(--c)" stroke-width="1.5"':''}><title>Type ${q+1}, ${x.n}: ${fmt(v)}${ns(x,q)?' (change not significant)':''}</title></path><text x="${x0+bw/2}" y="${Tp+H-h-4}" text-anchor="middle" class="v">${fmt(v)}${ns(x,q)}</text></g>`}).join('')+
+     `<text x="${cx}" y="${Tp+H+15}" text-anchor="middle" ${n===S.t?'class="v"':''}>${x.n}</text></g>`}).join('')+g}
+   return`<div class="gc" style="--c:${PARTS[k].c}"><h4><i></i>${PARTS[k].n}</h4><svg viewBox="0 0 ${W} ${Tp+H+B}" role="img" aria-label="${PARTS[k].n} glycogen, ${d.n}">${g}</svg></div>`}).join('');
+  $('#unit').textContent='Glycogen as × 10⁻³ µm³ per µm³ of fibre space, or per µm² of fibre surface for the subsarcolemmal pool.'+(multi?' Time is minutes of cycling; the last point is exhaustion.':'')+(d.t.some(x=>x.ns&&x.ns.flat().some(Boolean))?' * Change from the first time point not statistically significant.':'')+' The darker type is the one shown in 3D. Click a time point to show it.';
   $('#src').innerHTML=cite(d.s);
   const to=KEY.map((k,i)=>{const[m,sd]=dia(t,S.ty,i);return[Math.min(cloud[S.ty][k].n,need(t,S.ty,i)),m/1000,sd/1000]});if(quick||calm.matches){tw=null;KEY.forEach((k,i)=>show(k,to[i]))}else tw={t0:performance.now(),a:KEY.map(k=>cloud[S.ty][k].now),b:to};kick()};
  const fibre=()=>{fill(S.ty);for(const k in groups)for(const m of groups[k].children)if(m.userData.ty!==undefined)m.visible=m.userData.ty===S.ty;zw(TYPE[S.ty].z);snap();document.querySelectorAll('#ty button').forEach((b,i)=>b.setAttribute('aria-pressed',i===S.ty));
@@ -284,7 +305,7 @@ const start=saved=>{
  $('#ty').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=[...b.parentNode.children].indexOf(b);if(i===S.ty)return;S.ty=i;document.querySelectorAll('#ty button').forEach((x,q)=>x.setAttribute('aria-pressed',q===i));if(cloud[i])return fibre();$('#tyn').textContent='Placing glycogen particles…';setTimeout(fibre,40)};
  for(const p of document.querySelectorAll('[data-c]'))p.innerHTML=cite(p.textContent);
  $('#refs').innerHTML=Object.values(REF).map(x=>`<li>${x[2]} <a href="https://doi.org/${x[1]}">https://doi.org/${x[1]}</a></li>`).join('');
- $('#who').onchange=e=>{S.who=+e.target.value;S.t=0;content()};$('#time').onclick=e=>{const b=e.target.closest('button');if(b){S.t=[...b.parentNode.children].indexOf(b);content()}};
+ $('#bars').onclick=e=>{const g=e.target.closest('[data-t]');if(g){S.t=+g.dataset.t;content()}};$('#who').onchange=e=>{S.who=+e.target.value;S.t=0;content()};$('#time').onclick=e=>{const b=e.target.closest('button');if(b){S.t=[...b.parentNode.children].indexOf(b);content()}};
  const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(S.view>=0&&!fly){const[t,p]=pose(S.view);ctl.target.copy(t);cam.position.copy(p)}render()};
  if(S.view<0)S.view=0;lastView=S.view;mark();select(S.sel);fibre();fade();stage.prepend(cv);$('#wait').remove();resize();const ro=new ResizeObserver(resize);ro.observe(stage);
  document.fonts?.ready.then(()=>{for(const k of lbs)k.w=0;kick()});window.claude?.hot?.snapshot?.(()=>S);
