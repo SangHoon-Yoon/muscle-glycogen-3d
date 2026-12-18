@@ -34,6 +34,7 @@ This repository is an interactive 3D teaching and research model of subcellular 
 
 - Open `index.html` in a browser, or serve the folder (`python3 -m http.server`) and open it.
 - Check every study and time point in "Glycogen content", each view button, and the structure opacity slider across its whole range (it must fade smoothly, with no sudden jump).
+- Check the side panel controls: "Hide panel" and "Show panel", "Wider panel" and "Narrower panel", dragging the grip on the panel's left edge, and the collapsible sections ("What is measured and what is drawn" and "References"). On a narrow screen the panel sits below the model and only "Hide panel" shows.
 - For a headless check, save a screenshot with Chrome (`--headless=new --use-angle=swiftshader --enable-unsafe-swiftshader --screenshot`) and look at it.
 
 ## Working together

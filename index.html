@@ -9,12 +9,13 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 350px;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 10px var(--pw,350px);overflow:hidden}
+body.nopanel{grid-template-columns:minmax(0,1fr)}body.nopanel>aside,body.nopanel>#grip{display:none}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 h1{font-size:32px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
 [hidden]{display:none!important}
-@media(max-width:860px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,58%) minmax(0,1fr)}h1{font-size:22px}}
+@media(max-width:860px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,58%) minmax(0,1fr)}body.nopanel{grid-template-rows:minmax(0,1fr)}#grip,#pw{display:none!important}h1{font-size:22px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
@@ -29,7 +30,7 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02e
 #views{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;padding:12px 20px;overflow-x:auto;z-index:3}
 #views button{flex:1 0 auto;min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;font-weight:600;font-size:14px}
 #views [aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
-#zoom{position:absolute;right:20px;top:18px;display:grid;gap:6px;z-index:3}
+#zoom{position:absolute;right:20px;top:18px;display:grid;gap:6px;z-index:3;justify-items:end}#zoom .pb{width:auto;height:36px;font-size:13.5px;font-weight:600;padding:0 12px;white-space:nowrap}
 #zoom button{width:44px;height:44px;border:1px solid var(--line);background:var(--panel);border-radius:8px;font-size:22px;line-height:1}
 #bar{position:absolute;right:20px;bottom:74px;z-index:3;font-size:13px;font-weight:600;text-align:center;background:var(--panel);border-radius:6px;padding:3px 8px 7px}
 #bar i{display:block;height:4px;background:var(--ink);margin:2px auto 0}
@@ -40,10 +41,11 @@ h1{font-size:32px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02e
  <div id="wait">Placing glycogen particles…</div>
  <div id="labels"></div>
  <div id="head"><h1>Muscle glycogen locations</h1><p>A block cut from the edge of a human muscle fibre, glycogen drawn to scale.<br>Drag to rotate, scroll or pinch to zoom, right-drag to pan. Click to identify.</p></div>
- <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+ <div id="zoom"><button class="pb" id="ph" aria-controls="side">Hide panel</button><button class="pb" id="pw" aria-controls="side">Wider panel</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
  <div id="bar"><span></span><i></i></div>
  <nav id="views" aria-label="Views"></nav>
 </main>
+<div id="grip" role="separator" aria-orientation="vertical" aria-controls="side" aria-label="Drag to resize the side panel" tabindex="0"></div>
 <style>
 aside{background:var(--panel);padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:18px}aside>*{flex:none}
 h2{font-size:20px;line-height:1.2;margin:0 0 6px}h3{font-size:15px;margin:0 0 4px}
@@ -60,19 +62,21 @@ select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px
 #sg{border:1px solid var(--line);border-radius:8px;padding:4px 10px 6px;margin:0 0 8px;font-size:13.5px}#sg legend{font-weight:600;padding:0 4px}#sg label{display:flex;align-items:center;gap:8px;min-height:32px}#sg input{width:18px;height:18px}.gc .fx{margin:1px 0 0;font-size:12.5px;color:var(--soft);line-height:1.35}.gc{margin-bottom:10px}.gc h4{margin:0;font-size:14px;display:flex;align-items:center;gap:7px}.gc h4 i{width:11px;height:11px;border-radius:50%;background:var(--c)}
 .gc svg{display:block;width:100%;height:auto;overflow:visible;font-size:11.5px;font-variant-numeric:tabular-nums}.gc text{fill:var(--soft)}.gc .sig{font-size:15px}.gc .v{fill:var(--ink);font-weight:600}.gc .grid{stroke:var(--line)}.gc .ax{stroke:var(--soft);opacity:.6}.gc .band{fill:var(--bg)}.gc [data-t]{cursor:pointer}
 #leg{display:flex;gap:16px;font-size:13px;color:var(--soft);margin:2px 0 6px}#leg span{display:flex;align-items:center;gap:6px}#leg svg{overflow:visible}
-#refbox summary{cursor:pointer;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}#refbox summary::-webkit-details-marker{display:none}#refbox summary::before{content:"▸";transition:transform .15s}#refbox[open] summary::before{transform:rotate(90deg)}#refs{padding-left:1.5em;margin-top:4px}#refs li{margin-bottom:8px;overflow-wrap:anywhere}
+.fold summary{cursor:pointer;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}.fold summary::-webkit-details-marker{display:none}.fold summary::before{content:"▸";transition:transform .15s}.fold[open] summary::before{transform:rotate(90deg)}.fold>.note:first-of-type{margin-top:2px}
+#grip{cursor:col-resize;background:var(--panel);position:relative;touch-action:none}#grip::after{content:"";position:absolute;left:4px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:2px;background:var(--line)}#grip:hover::after,#grip:focus-visible::after,#grip.drag::after{background:var(--soft)}
+#sg .k{color:var(--soft);font-weight:400}#sg .k b{color:var(--ink);font-size:15px;font-weight:600}#refs{padding-left:1.5em;margin-top:4px}#refs li{margin-bottom:8px;overflow-wrap:anywhere}
 .note{font-size:13.5px!important;color:var(--soft)}.note+.note{margin-top:8px}ul.note{margin:0;padding-left:1.1em}
 </style>
-<aside>
+<aside id="side">
  <section><h3>Glycogen pools</h3><div id="po"></div></section>
- <section id="info" aria-live="polite"><h2></h2><p></p></section>
- <section><h3><label for="who">Glycogen content</label></h3><select id="who"></select><div id="time" role="group" aria-label="Time point"></div><fieldset id="sg"><legend>Show significance</legend><label><input type="checkbox" data-s="time" checked>Change with exercise</label><label><input type="checkbox" data-s="type" checked>Type 1 compared with type 2</label><label><input type="checkbox" data-s="fx" checked>Main and interaction effects</label></fieldset><div id="leg"></div><div id="bars"></div><p class="note" id="unit"></p><p class="note" id="src"></p></section>
  <section><label class="top" for="fade"><span>Structure opacity</span><output id="fadev"></output></label><input type="range" id="fade" min="0" max="100" step="5" value="100"><p class="note">Lower this to see the three pools as clouds in 3D.</p></section>
- <section><h3>Structures</h3><div id="st"></div><label for="lab" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 8px;font-weight:600;font-size:15px">Labels<input type="checkbox" id="lab" checked></label></section>
- <section><h3>What is measured and what is drawn</h3>
+ <section><h3>Structures</h3><div id="st"></div><label for="lab" style="display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 8px;font-weight:600;font-size:15px">All labels<input type="checkbox" id="lab" checked></label></section>
+ <section id="info" aria-live="polite"><h2></h2><p></p></section>
+ <section><h3><label for="who">Glycogen content</label></h3><select id="who"></select><div id="time" role="group" aria-label="Time point"></div><fieldset id="sg"><legend>Show significance</legend><label><input type="checkbox" data-s="time" checked><span>Change with exercise <span class="k">(<b>*</b> type 1, <b>†</b> type 2)</span></span></label><label><input type="checkbox" data-s="type" checked><span>Type 1 compared with type 2 <span class="k">(<b>§</b>)</span></span></label><label><input type="checkbox" data-s="fx" checked><span>Main and interaction effects <span class="k">(text under each chart title)</span></span></label></fieldset><div id="leg"></div><div id="bars"></div><p class="note" id="unit"></p><p class="note" id="src"></p></section>
+ <section><details class="fold"><summary>What is measured and what is drawn</summary>
   <p class="note" data-c>The 3D block is a generic fibre: its glycogen, mitochondria and Z-disc width are the mean of the type 1 and type 2 values, which the papers do not report themselves. The charts show both fibre types as measured. Measured: the amount of glycogen in each pool. The number of particles drawn is that amount divided by the average particle volume: measured sizes for the weightlifters {hokken}, and typical resting sizes elsewhere {ort15 jensen22}. Values read from plots are approximate.</p>
-  <p class="note">Drawn by eye: the position of each particle, how strongly each pool gathers near the Z-disc, and the organelles beneath the sarcolemma, which are the same for both fibre types. Myofibrils are tidier and spaced a little wider than in life. Nuclei, capillaries and titin are left out.</p></section>
- <section><details id="refbox"><summary>References</summary><ol class="note" id="refs"></ol></details></section>
+  <p class="note">Drawn by eye: the position of each particle, how strongly each pool gathers near the Z-disc, and the organelles beneath the sarcolemma, which are the same for both fibre types. Myofibrils are tidier and spaced a little wider than in life. Nuclei, capillaries and titin are left out.</p></details></section>
+ <section><details class="fold" id="refbox"><summary>References</summary><ol class="note" id="refs"></ol></details></section>
 </aside>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -128,7 +132,7 @@ const REST=[28,30,29],CV=.157; // mean resting diameter by fibre type, and sprea
 const avg=(a,b)=>Array.isArray(a)?a.map((x,i)=>avg(x,b[i])):(a+b)/2;for(const d of DATA)for(const t of d.t){t.v[2]=avg(t.v[0],t.v[1]);if(t.d)t.d[2]=avg(t.d[0],t.d[1])}
 const dia=(t,ty,i)=>t.d?t.d[ty][i]:[REST[ty],REST[ty]*CV];
 const KEY=['imf','intra','ss'],MAX=[0,1,2].map(i=>Math.max(...DATA.flatMap(d=>d.t.flatMap(t=>t.v.map(v=>v[i])))));
-const S={view:0,sel:'imf',on:Object.fromEntries(Object.keys(PARTS).map(k=>[k,true])),lab:true,who:0,t:0,fade:100,ty:2,sg:{time:true,type:true,fx:true}};
+const S={view:0,sel:'imf',on:Object.fromEntries(Object.keys(PARTS).map(k=>[k,true])),lab:true,who:0,t:0,fade:100,ty:2,sg:{time:true,type:true,fx:true},pw:350,hide:false};
 const start=saved=>{
  if(saved&&saved.on)Object.assign(S,saved);S.ty=2;if(!S.sg)S.sg={time:true,type:true,fx:true};
  let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){$('#wait').textContent='This browser could not start 3D graphics. Try turning on hardware acceleration, or open the page in another browser.';return}
@@ -331,6 +335,17 @@ const start=saved=>{
  for(const p of document.querySelectorAll('[data-c]'))p.innerHTML=cite(p.textContent);
  $('#refs').innerHTML=Object.values(REF).map(x=>`<li>${x[2]} <a href="https://doi.org/${x[1]}">https://doi.org/${x[1]}</a></li>`).join('');
  $('#sg').onchange=e=>{const c=e.target.closest('[data-s]');if(c){S.sg[c.dataset.s]=c.checked;content(true)}};document.querySelectorAll('#sg [data-s]').forEach(c=>c.checked=S.sg[c.dataset.s]!==false);$('#bars').onclick=e=>{const g=e.target.closest('[data-t]');if(g){S.t=+g.dataset.t;content()}};$('#who').onchange=e=>{S.who=+e.target.value;S.t=0;content()};$('#time').onclick=e=>{const b=e.target.closest('button');if(b){S.t=[...b.parentNode.children].indexOf(b);content()}};
+ const PW=[350,560],pwMax=()=>Math.max(300,Math.min(900,innerWidth-360)),grip=$('#grip'),
+  panel=()=>{S.pw=Math.round(Math.min(pwMax(),Math.max(300,S.pw||350)));document.body.style.setProperty('--pw',S.pw+'px');document.body.classList.toggle('nopanel',!!S.hide);
+   $('#ph').textContent=S.hide?'Show panel':'Hide panel';$('#ph').setAttribute('aria-expanded',!S.hide);$('#pw').hidden=!!S.hide;const wide=S.pw>=PW[1]-20;$('#pw').textContent=wide?'Narrower panel':'Wider panel';
+   grip.setAttribute('aria-valuenow',S.pw);grip.setAttribute('aria-valuemin',300);grip.setAttribute('aria-valuemax',pwMax())};
+ $('#ph').onclick=()=>{S.hide=!S.hide;panel()};$('#pw').onclick=()=>{S.pw=S.pw>=PW[1]-20?PW[0]:Math.min(PW[1],pwMax());panel()};
+ grip.onpointerdown=e=>{e.preventDefault();grip.setPointerCapture(e.pointerId);grip.classList.add('drag')};
+ grip.onpointermove=e=>{if(grip.hasPointerCapture(e.pointerId)){S.pw=innerWidth-e.clientX-5;panel()}};
+ grip.onpointerup=grip.onpointercancel=e=>{grip.classList.remove('drag')};
+ grip.ondblclick=()=>$('#pw').click();
+ grip.onkeydown=e=>{const d={ArrowLeft:20,ArrowRight:-20,Home:900,End:-900}[e.key];if(d){e.preventDefault();S.pw+=d;panel()}};
+ addEventListener('resize',panel);panel();
  const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(S.view>=0&&!fly){const[t,p]=pose(S.view);ctl.target.copy(t);cam.position.copy(p)}render()};
  if(S.view<0)S.view=0;lastView=S.view;mark();select(S.sel);fibre();fade();stage.prepend(cv);$('#wait').remove();resize();const ro=new ResizeObserver(resize);ro.observe(stage);
  document.fonts?.ready.then(()=>{for(const k of lbs)k.w=0;kick()});window.claude?.hot?.snapshot?.(()=>S);
