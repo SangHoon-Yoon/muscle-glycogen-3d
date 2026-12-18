@@ -10,7 +10,7 @@ The model shows a block cut from the edge of a muscle fibre, with glycogen parti
 - **Intermyofibrillar**: between the myofibrils
 - **Intramyofibrillar**: inside the myofibrils, between the filaments
 
-You can switch between type 1 and type 2 fibres, and compare glycogen before and after resistance exercise, a cross-country ski race and cycling after different diets. Every value in the model is cited to its source on the page.
+You can compare glycogen in type 1 and type 2 fibres before and after resistance exercise, a cross-country ski race, ski sprints, intermittent cycling sprints and prolonged cycling after different diets. Every value in the model is cited to its source on the page.
 
 ## How to use it
 
@@ -22,12 +22,14 @@ You can switch between type 1 and type 2 fibres, and compare glycogen before and
 ## Source papers
 
 1. Hokken R, et al. (2021). Subcellular localization- and fibre type-dependent utilization of muscle glycogen during heavy resistance exercise in elite power and Olympic weightlifters. *Acta Physiologica*, 231(2), e13561. https://doi.org/10.1111/apha.13561
-2. Jensen R, et al. (2020). Heterogeneity in subcellular muscle glycogen utilisation during exercise impacts endurance capacity in men. *The Journal of Physiology*, 598(19), 4271–4292. https://doi.org/10.1113/JP280247
-3. Jensen R, et al. (2022). Quantification of subcellular glycogen distribution in skeletal muscle fibers using transmission electron microscopy. *Journal of Visualized Experiments*, (180), e63347. https://doi.org/10.3791/63347
-4. Nielsen J, et al. (2011). Human skeletal muscle glycogen utilization in exhaustive exercise: role of subcellular localization and fibre type. *The Journal of Physiology*, 589(11), 2871–2885. https://doi.org/10.1113/jphysiol.2010.204487
-5. Nielsen J, et al. (2022). Specific ATPases drive compartmentalized glycogen utilization in rat skeletal muscle. *The Journal of General Physiology*, 154(9), e202113071. https://doi.org/10.1085/jgp.202113071
-6. Ørtenblad N, Westerblad H, Nielsen J. (2013). Muscle glycogen stores and fatigue. *The Journal of Physiology*, 591(18), 4405–4413. https://doi.org/10.1113/jphysiol.2013.251629
-7. Ørtenblad N, Nielsen J. (2015). Muscle glycogen and cell function: location, location, location. *Scandinavian Journal of Medicine & Science in Sports*, 25(Supplement 4), 34–40. https://doi.org/10.1111/sms.12599
+2. Gejl KD, et al. (2017). Local depletion of glycogen with supramaximal exercise in human skeletal muscle fibres. *The Journal of Physiology*, 595(9), 2809–2821. https://doi.org/10.1113/JP273109
+3. Jensen R, et al. (2020). Heterogeneity in subcellular muscle glycogen utilisation during exercise impacts endurance capacity in men. *The Journal of Physiology*, 598(19), 4271–4292. https://doi.org/10.1113/JP280247
+4. Jensen R, et al. (2022). Quantification of subcellular glycogen distribution in skeletal muscle fibers using transmission electron microscopy. *Journal of Visualized Experiments*, (180), e63347. https://doi.org/10.3791/63347
+5. Nielsen J, et al. (2011). Human skeletal muscle glycogen utilization in exhaustive exercise: role of subcellular localization and fibre type. *The Journal of Physiology*, 589(11), 2871–2885. https://doi.org/10.1113/jphysiol.2010.204487
+6. Nielsen J, et al. (2022). Specific ATPases drive compartmentalized glycogen utilization in rat skeletal muscle. *The Journal of General Physiology*, 154(9), e202113071. https://doi.org/10.1085/jgp.202113071
+7. Ørtenblad N, Westerblad H, Nielsen J. (2013). Muscle glycogen stores and fatigue. *The Journal of Physiology*, 591(18), 4405–4413. https://doi.org/10.1113/jphysiol.2013.251629
+8. Ørtenblad N, Nielsen J. (2015). Muscle glycogen and cell function: location, location, location. *Scandinavian Journal of Medicine & Science in Sports*, 25(Supplement 4), 34–40. https://doi.org/10.1111/sms.12599
+9. Vigh-Larsen JF, et al. (2022). Fibre type- and localisation-specific muscle glycogen utilisation during repeated high-intensity intermittent exercise. *The Journal of Physiology*, 600(21), 4713–4730. https://doi.org/10.1113/JP283225
 
 ## Making changes
 

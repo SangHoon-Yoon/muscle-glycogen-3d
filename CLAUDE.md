@@ -33,7 +33,7 @@ This repository is an interactive 3D teaching and research model of subcellular 
 ## Checking a change
 
 - Open `index.html` in a browser, or serve the folder (`python3 -m http.server`) and open it.
-- Check both fibre types, every study and time point in "Glycogen content", and each view button.
+- Check every study and time point in "Glycogen content", each view button, and the structure opacity slider across its whole range (it must fade smoothly, with no sudden jump).
 - For a headless check, save a screenshot with Chrome (`--headless=new --use-angle=swiftshader --enable-unsafe-swiftshader --screenshot`) and look at it.
 
 ## Working together

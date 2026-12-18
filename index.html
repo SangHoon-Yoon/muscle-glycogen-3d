@@ -82,10 +82,12 @@ const $=s=>document.querySelector(s),T=window.THREE,PI=Math.PI;
 // Scene unit = 1 µm. Fibre axis = x, outward = y, cut face faces +z.
 const REF={
  hokken:['Hokken et al., 2021','10.1111/apha.13561','Hokken R, Laugesen S, Aagaard P, Suetta C, Frandsen U, Ørtenblad N, Nielsen J. (2021). Subcellular localization- and fibre type-dependent utilization of muscle glycogen during heavy resistance exercise in elite power and Olympic weightlifters. Acta Physiologica, 231(2), e13561.'],
+ gejl17:['Gejl et al., 2017','10.1113/JP273109','Gejl KD, Ørtenblad N, Andersson E, Plomgaard P, Holmberg HC, Nielsen J. (2017). Local depletion of glycogen with supramaximal exercise in human skeletal muscle fibres. The Journal of Physiology, 595(9), 2809–2821.'],
  jensen20:['Jensen et al., 2020','10.1113/JP280247','Jensen R, Ørtenblad N, Stausholm MH, Skjaerbaek MC, Larsen DN, Hansen M, Holmberg HC, Plomgaard P, Nielsen J. (2020). Heterogeneity in subcellular muscle glycogen utilisation during exercise impacts endurance capacity in men. The Journal of Physiology, 598(19), 4271–4292.'],
  jensen22:['Jensen et al., 2022','10.3791/63347','Jensen R, Ørtenblad N, di Benedetto C, Qvortrup K, Nielsen J. (2022). Quantification of subcellular glycogen distribution in skeletal muscle fibers using transmission electron microscopy. Journal of Visualized Experiments, (180), e63347.'],
  nielsen11:['Nielsen et al., 2011','10.1113/jphysiol.2010.204487','Nielsen J, Holmberg HC, Schrøder HD, Saltin B, Ørtenblad N. (2011). Human skeletal muscle glycogen utilization in exhaustive exercise: role of subcellular localization and fibre type. The Journal of Physiology, 589(11), 2871–2885.'],
  nielsen22:['Nielsen et al., 2022','10.1085/jgp.202113071','Nielsen J, Dubillot P, Stausholm MH, Ørtenblad N. (2022). Specific ATPases drive compartmentalized glycogen utilization in rat skeletal muscle. The Journal of General Physiology, 154(9), e202113071.'],
+ vigh22:['Vigh-Larsen et al., 2022','10.1113/JP283225','Vigh-Larsen JF, Ørtenblad N, Andersen OE, Thorsteinsson H, Kristiansen TH, Bilde S, Mikkelsen MS, Nielsen J, Mohr M, Overgaard K. (2022). Fibre type- and localisation-specific muscle glycogen utilisation during repeated high-intensity intermittent exercise. The Journal of Physiology, 600(21), 4713–4730.'],
  ort13:['Ørtenblad et al., 2013','10.1113/jphysiol.2013.251629','Ørtenblad N, Westerblad H, Nielsen J. (2013). Muscle glycogen stores and fatigue. The Journal of Physiology, 591(18), 4405–4413.'],
  ort15:['Ørtenblad and Nielsen, 2015','10.1111/sms.12599','Ørtenblad N, Nielsen J. (2015). Muscle glycogen and cell function: location, location, location. Scandinavian Journal of Medicine & Science in Sports, 25(Supplement 4), 34–40.']};
 const cite=t=>t.replace(/\[(\w+)\]/g,(_,x)=>`<a href="https://doi.org/${REF[x][1]}">${REF[x][0]}</a>`).replace(/\{([\w ]+)\}/g,(_,k)=>'('+k.split(' ').map(x=>`<a href="https://doi.org/${REF[x][1]}">${REF[x][0]}</a>`).join('; ')+')');
@@ -107,6 +109,12 @@ const DATA=[
      {n:'After',v:[[16.75,3.736,42.78],[13.52,1.918,24.22]],ns:[[0,1,1],[0,0,0]],d:[[[23.1,4.2],[23.8,4.2],[22.8,4.5]],[[21.2,4.2],[22.2,4.7],[21,4.4]]]}]},
  {n:'Elite skiers, about 1 hour race',s:'Arm muscle, 10 elite male cross-country skiers. Geometric means read from Figure 2 of [nielsen11].',
   t:[{n:'Before',v:[[30.5,6.8,74],[33.5,3.8,58]]},{n:'After',v:[[7.7,.7,12.6],[10.4,.65,21.5]]}]},
+ {n:'Elite skiers, sprint 1 of 4',s:'Arm muscle, 10 elite male cross-country skiers in a simulated sprint race: four sprints of about 4 minutes, 45 minutes apart. Geometric means read from Figure 4 of [gejl17]. Intermyofibrillar and subsarcolemmal glycogen fell in both fibre types (main effect of time), intramyofibrillar glycogen in type 1 fibres only.',
+  t:[{n:'Before',v:[[35.4,4.4,107],[38.9,3.45,108.5]]},{n:'After',v:[[30.1,2.6,76],[30,2.96,63]],ns:[[0,0,0],[0,1,0]]}]},
+ {n:'Elite skiers, sprint 4 of 4',s:'The same skiers before and after the fourth sprint. Geometric means read from Figure 5 of [gejl17]. Only intermyofibrillar glycogen fell (main effect of time, both fibre types).',
+  t:[{n:'Before',v:[[26.4,1.91,63.8],[29.2,1.97,74.3]]},{n:'After',v:[[18.4,1.74,50.2],[22.5,1.58,63.2]],ns:[[0,1,1],[0,1,1]]}]},
+ {n:'Intermittent sprints, 3 periods',s:'Thigh muscle, 17 trained men. Each period was 10 bouts of 45 seconds at about 105% of maximal power with 135 seconds of rest, and periods were 10 minutes apart. Geometric means read from Figure 6 of [vigh22]; every pool fell in both fibre types after period 1 and again by period 3.',ax:'Exercise periods completed.',
+  t:[{n:'Rest',x:0,v:[[16.75,3.05,47.5],[20,2.78,41.2]]},{n:'After period 1',x:1,v:[[10.9,1.68,28.5],[8.2,.77,20]]},{n:'After period 3',x:3,v:[[2.75,.36,6.1],[1.5,.16,2.6]]}]},
  {n:'Cyclists, high-carbohydrate diet',s:CYC+' The 120 minute values come from 9 of the 11 men.',
   t:[{n:'Rest',v:[[26.9,2.5,103],[26.5,1.97,66]]},{n:'60 min',v:[[16.9,2.1,32],[17.1,1.86,35]],ns:[[0,1,0],[0,1,0]]},{n:'120 min',v:[[8.4,1.05,22],[22.4,1.66,32]],ns:[[0,0,0],[0,1,0]]},{n:'Exhaustion 150 min',v:[[3.7,.47,13],[16.3,1.05,17.5]]}]},
  {n:'Cyclists, mixed diet',s:CYC,t:[{n:'Rest',v:[[20.6,2.5,45],[22,2.37,45]]},{n:'60 min',v:[[9.2,.89,22.5],[18.6,1.69,29]]},{n:'Exhaustion 112 min',v:[[4.4,.48,9],[18.2,1.74,21.5]]}]},
@@ -271,12 +279,12 @@ const start=saved=>{
  const select=k=>{S.sel=k;for(const r of document.querySelectorAll('.row'))r.classList.toggle('sel',r.dataset.k===k);$('#info h2').textContent=PARTS[k].n+(PARTS[k].pool?' glycogen':'');$('#info p').innerHTML=cite(PARTS[k].d);for(const m of mats)m.emissive.copy(m.color).multiplyScalar(m.userData.part===k?.14:0);kick()};
  const shows=()=>{for(const k in PARTS){groups[k].visible=S.on[k]&&(PARTS[k].pool||S.fade>0);$('#show-'+k).checked=S.on[k]}kick()};
  for(const id of['#po','#st']){$(id).onclick=e=>{const b=e.target.closest('button');if(b)select(b.parentNode.dataset.k)};$(id).onchange=e=>{S.on[e.target.closest('.row').dataset.k]=e.target.checked;shows()}}
- const fade=()=>{const f=S.fade/100,tr=f<1;for(const m of mats){if(m.transparent!==tr)m.needsUpdate=true;m.transparent=tr;m.depthWrite=f>.5;m.opacity=f}$('#fade').value=S.fade;$('#fadev').textContent=S.fade+'%';shows()};
+ const fade=()=>{const f=S.fade/100,tr=f<1;for(const m of mats){if(m.transparent!==tr)m.needsUpdate=true;m.transparent=tr;m.depthWrite=true;m.opacity=f}$('#fade').value=S.fade;$('#fadev').textContent=S.fade+'%';shows()};
  $('#fade').oninput=e=>{S.fade=+e.target.value;fade()};$('#lab').checked=S.lab;$('#lab').onchange=e=>{S.lab=e.target.checked;kick()};
  $('#who').innerHTML=DATA.map((d,i)=>`<option value="${i}">${d.n}</option>`).join('');
  const num=x=>x>=10?x.toFixed(x%1&&x<100?1:0):x.toFixed(2).replace(/0$/,'');
  const content=quick=>{const d=DATA[S.who],t=d.t[S.t],o=d.t[0];$('#who').value=S.who;$('#time').innerHTML=d.t.map((x,i)=>`<button aria-pressed="${i===S.t}">${x.n}</button>`).join('');
-  const multi=d.t.length>2,mins=d.t.map(x=>{const m=x.n.match(/(\d+) min/);return m?+m[1]:0});
+  const multi=d.t.length>2,mins=d.t.map(x=>{if(x.x!==undefined)return x.x;const m=x.n.match(/(\d+) min/);return m?+m[1]:0});
   const W=310,L=34,Rr=multi?46:6,Tp=multi?16:34,H=multi?100:86,B=20,xs=multi?q=>L+mins[q]/mins[mins.length-1]*(W-L-Rr):null;
   const nice=v=>{const e=10**Math.floor(Math.log10(v)),f=v/e;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e};
   const fmt=x=>x===0?'0':x>=100?''+Math.round(x):x>=1?''+Math.round(x*10)/10:''+Math.round(x*100)/100;
@@ -288,7 +296,7 @@ const start=saved=>{
     g=d.t.map((x,n)=>`<g data-t="${n}"><rect class="band" x="${xs(n)-bw/2}" y="${Tp-12}" width="${bw}" height="${H+B+12}" rx="4" opacity="${n===S.t?1:0}"/><text x="${xs(n)}" y="${Tp+H+15}" text-anchor="middle" ${n===S.t?'class="v"':''}>${mins[n]}</text></g>`).join('')+g;
     const ends=[0,1].map(q=>y(vals[vals.length-1][q]));if(Math.abs(ends[0]-ends[1])<13){const m=(ends[0]+ends[1])/2,s=ends[0]<=ends[1]?-1:1;ends[0]=m+s*6.5;ends[1]=m-s*6.5}
     for(const q of[1,0]){const up=vals.map(v=>v[q]>=v[1-q]);g+=`<g><polyline points="${vals.map((v,n)=>xs(n)+','+y(v[q])).join(' ')}" fill="none" stroke="var(--c)" stroke-width="2" ${q?'stroke-dasharray="5 4"':''} stroke-linejoin="round"/>`+
-      vals.map((v,n)=>`<circle cx="${xs(n)}" cy="${y(v[q])}" r="4" fill="${q?'var(--panel)':'var(--c)'}" stroke="var(--c)" stroke-width="2"><title>${tip(n,q)}</title></circle>${sig(n,q)?`<text x="${xs(n)}" y="${up[n]?y(v[q])-7:y(v[q])+16}" text-anchor="middle" class="v sig">${q?'†':'*'}</text>`:''}`).join('')+
+      vals.map((v,n)=>`<circle cx="${xs(n)}" cy="${y(v[q])}" r="4" fill="${q?'var(--panel)':'var(--c)'}" stroke="var(--c)" stroke-width="2"><title>${tip(n,q)}</title></circle>${sig(n,q)?`<text x="${xs(n)}" y="${up[n]?y(v[q])-7:y(v[q])+16>Tp+H-2?y(v[q])-19:y(v[q])+16}" text-anchor="middle" class="v sig">${q?'†':'*'}</text>`:''}`).join('')+
       `<text x="${W-Rr+8}" y="${ends[q]+4}" class="v">Type ${q+1}</text></g>`}}
    else{const gw=(W-L-Rr)/2,bw=Math.min(34,gw/2-12),cx=n=>L+gw*(n+.5),bx=(n,q)=>q?cx(n)+1:cx(n)-1-bw;
     g=d.t.map((x,n)=>`<g data-t="${n}"><rect class="band" x="${cx(n)-bw-8}" y="${4}" width="${2*bw+16}" height="${Tp+H+B-4}" rx="4" opacity="${n===S.t?1:0}"/>`+
@@ -299,7 +307,7 @@ const start=saved=>{
     [0,1].forEach(q=>{if(!sig(1,q))return;const yy=Math.max(4,base-q*13),a=bx(0,q)+bw/2,b=bx(1,q)+bw/2;
      g+=`<path d="M${a},${yy+5}V${yy}H${b}V${yy+5}" fill="none" stroke="var(--ink)" stroke-width="1.2" opacity="${q?.55:1}"/><text x="${(a+b)/2}" y="${yy-2}" text-anchor="middle" class="v sig">${q?'†':'*'}</text>`})}
    return`<div class="gc" style="--c:${PARTS[k].c}"><h4><i></i>${PARTS[k].n}</h4><svg viewBox="0 0 ${W} ${Tp+H+B}" role="img" aria-label="${PARTS[k].n} glycogen, ${d.n}">${g}</svg></div>`}).join('');
-  $('#unit').textContent='Glycogen as × 10⁻³ µm³ per µm³ of fibre space, or per µm² of fibre surface for the subsarcolemmal pool.'+(multi?' Time is minutes of cycling; the last point is exhaustion.':'')+(multi?' Significant change from rest: * type 1, † type 2.':' Significant change from before to after exercise: * type 1, † type 2.')+' The 3D block shows the mean of both fibre types. Click a time point to show it.';
+  $('#unit').textContent='Glycogen as × 10⁻³ µm³ per µm³ of fibre space, or per µm² of fibre surface for the subsarcolemmal pool.'+(multi?' '+(d.ax||'Time is minutes of cycling; the last point is exhaustion.'):'')+(multi?' Significant change from rest: * type 1, † type 2.':' Significant change from before to after exercise: * type 1, † type 2.')+' The 3D block shows the mean of both fibre types. Click a time point to show it.';
   $('#src').innerHTML=cite(d.s);
   const to=KEY.map((k,i)=>{const[m,sd]=dia(t,S.ty,i);return[Math.min(cloud[S.ty][k].n,need(t,S.ty,i)),m/1000,sd/1000]});if(quick||calm.matches){tw=null;KEY.forEach((k,i)=>show(k,to[i]))}else tw={t0:performance.now(),a:KEY.map(k=>cloud[S.ty][k].now),b:to};kick()};
  const fibre=()=>{fill(S.ty);for(const k in groups)for(const m of groups[k].children)if(m.userData.ty!==undefined)m.visible=m.userData.ty===S.ty;zw(TYPE[S.ty].z);snap();content(true)};
