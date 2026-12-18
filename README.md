@@ -10,7 +10,7 @@ The model shows a block cut from the edge of a muscle fibre, with glycogen parti
 - **Intermyofibrillar**: between the myofibrils
 - **Intramyofibrillar**: inside the myofibrils, between the filaments
 
-You can compare glycogen in type 1 and type 2 fibres before and after resistance exercise, a cross-country ski race, ski sprints, intermittent cycling sprints and prolonged cycling after different diets. Every value in the model is cited to its source on the page.
+You can compare glycogen in type 1 and type 2 fibres before and after resistance exercise, a cross-country ski race, ski sprints, intermittent cycling sprints, 1-minute and 15-minute all-out cycling, and prolonged cycling after different diets. Every value in the model is cited to its source on the page.
 
 ## How to use it
 
@@ -29,7 +29,8 @@ You can compare glycogen in type 1 and type 2 fibres before and after resistance
 6. Nielsen J, et al. (2022). Specific ATPases drive compartmentalized glycogen utilization in rat skeletal muscle. *The Journal of General Physiology*, 154(9), e202113071. https://doi.org/10.1085/jgp.202113071
 7. Ørtenblad N, Westerblad H, Nielsen J. (2013). Muscle glycogen stores and fatigue. *The Journal of Physiology*, 591(18), 4405–4413. https://doi.org/10.1113/jphysiol.2013.251629
 8. Ørtenblad N, Nielsen J. (2015). Muscle glycogen and cell function: location, location, location. *Scandinavian Journal of Medicine & Science in Sports*, 25(Supplement 4), 34–40. https://doi.org/10.1111/sms.12599
-9. Vigh-Larsen JF, et al. (2022). Fibre type- and localisation-specific muscle glycogen utilisation during repeated high-intensity intermittent exercise. *The Journal of Physiology*, 600(21), 4713–4730. https://doi.org/10.1113/JP283225
+9. Schytz CT, et al. (2024). Differential utilisation of subcellular skeletal muscle glycogen pools: a comparative analysis between 1 and 15 min of maximal exercise. *The Journal of Physiology*, 602(8), 1681–1702. https://doi.org/10.1113/JP285762
+10. Vigh-Larsen JF, et al. (2022). Fibre type- and localisation-specific muscle glycogen utilisation during repeated high-intensity intermittent exercise. *The Journal of Physiology*, 600(21), 4713–4730. https://doi.org/10.1113/JP283225
 
 ## Making changes
 
